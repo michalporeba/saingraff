@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 
-from saingraff.ingest_wikidata_raw import IngestOptions, run_ingestion
+from saingraff.ingest_wikidata_raw import CrawlOptions, IngestOptions, run_crawl, run_ingestion
 from saingraff.stage_wikidata import StageOptions, run_stage
 from saingraff.validate import run_validation
 
@@ -29,6 +29,17 @@ def build_parser() -> argparse.ArgumentParser:
     raw_parser.add_argument("--only-seed", default=None, help="Seed URI or slug to process.")
     raw_parser.add_argument("--reprocess", action="store_true", help="Reprocess seeds even if prior manifests show them as processed.")
     raw_parser.set_defaults(func=run_wikidata_raw)
+
+    crawl_parser = wikidata_subparsers.add_parser("crawl", help="Run iterative raw Wikidata crawling from seeds and discovered frontier nodes.")
+    crawl_parser.add_argument("--max-depth", type=int, default=1)
+    crawl_parser.add_argument("--max-runtime-seconds", type=float, default=None)
+    crawl_parser.add_argument("--max-seeds", type=int, default=None)
+    crawl_parser.add_argument("--sleep-min-seconds", type=float, default=0.5)
+    crawl_parser.add_argument("--sleep-max-seconds", type=float, default=1.5)
+    crawl_parser.add_argument("--request-timeout-seconds", type=float, default=30.0)
+    crawl_parser.add_argument("--only-seed", default=None, help="Seed URI or slug to process.")
+    crawl_parser.add_argument("--reprocess", action="store_true", help="Reprocess frontier nodes even if prior manifests show them as processed.")
+    crawl_parser.set_defaults(func=run_wikidata_crawl)
 
     stage_parser = subparsers.add_parser("stage", help="Run source normalization commands.")
     stage_subparsers = stage_parser.add_subparsers(dest="stage_source", required=True)
@@ -62,6 +73,20 @@ def run_wikidata_stage(args: argparse.Namespace) -> int:
         all_runs=args.all_runs,
     )
     return run_stage(options)
+
+
+def run_wikidata_crawl(args: argparse.Namespace) -> int:
+    options = CrawlOptions(
+        max_runtime_seconds=args.max_runtime_seconds,
+        max_seeds=args.max_seeds,
+        sleep_min_seconds=args.sleep_min_seconds,
+        sleep_max_seconds=args.sleep_max_seconds,
+        request_timeout_seconds=args.request_timeout_seconds,
+        reprocess=args.reprocess,
+        only_seed=args.only_seed,
+        max_depth=args.max_depth,
+    )
+    return run_crawl(options)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -70,4 +70,5 @@ Use project documents in this order:
 - Treat examples, commands, and file paths in project docs as factual commitments. Do not add speculative setup steps or nonexistent scripts just to make documents look complete.
 - Validate ontology and seed changes with `uv run python -m saingraff.cli validate`.
 - Use `uv run python -m saingraff.cli ingest wikidata raw` for raw-only Wikidata acquisition.
+- Use `uv run python -m saingraff.cli ingest wikidata crawl` for iterative raw crawling from seeds and previously discovered frontier nodes.
 - Use `uv run python -m saingraff.cli stage wikidata` to normalize raw Wikidata runs into staging RDF.

@@ -72,6 +72,12 @@ Run raw Wikidata acquisition:
 uv run python -m saingraff.cli ingest wikidata raw
 ```
 
+Run iterative raw Wikidata crawling:
+
+```bash
+uv run python -m saingraff.cli ingest wikidata crawl --max-depth 2
+```
+
 Normalize raw Wikidata runs into staging RDF:
 
 ```bash
@@ -87,12 +93,15 @@ Useful controls for source acquisition include:
 - `--request-timeout-seconds`
 - `--only-seed`
 - `--reprocess`
+- `--max-depth` for iterative crawling
 
 Example:
 
 ```bash
 uv run python -m saingraff.cli ingest wikidata raw --max-runtime-seconds 60 --max-seeds 5
 ```
+
+The crawl command uses pass 0 for seed entities and later passes for newly discovered Wikidata QIDs. It writes per-pass raw manifests under `data/raw/wikidata/crawls/` so later runs can pick up newly discovered but still unprocessed frontier nodes.
 
 ## Principles
 
