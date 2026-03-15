@@ -2,6 +2,15 @@
 
 This file tells agents how to work in the SainGraff repository. Follow these instructions unless a later project document explicitly supersedes them.
 
+## Non-negotiables
+
+- Read `README.md` and `ADR.md` before making substantive changes.
+- Do not modify `SAINGRAFF.md`.
+- Do not start implementation of a new feature without a corresponding `plans/*.md` file.
+- Once implementation starts on a feature, do not edit its `plans/*.md` file.
+- Do not delete provenance, overwrite accumulated graph history, or silently drop external identifiers.
+- Respect source licensing, `robots.txt`, and rate limits in any ingestion work.
+
 ## Source of truth
 
 Use project documents in this order:
@@ -39,9 +48,19 @@ Use project documents in this order:
 - Respect source licensing, `robots.txt`, and rate limits.
 - Keep the first implementation phase focused on metadata and relationships, not full lyrics or broad digitisation.
 
+## Data layers
+
+- Put curated starting-point facts in `data/seed/seed.ttl`.
+- Treat `data/raw/<source>/` as append-only source capture storage.
+- Use `data/staging/<source>/` for normalized source-specific RDF that is ready for reconciliation.
+- Treat `data/graph/saingraff.ttl` as the canonical curated graph for the project.
+- Do not mix raw harvested observations into `data/seed/seed.ttl`.
+- Do not treat raw or staging outputs as the final project graph.
+
 ## Expectations for agents
 
 - Do not start implementation work for a new feature until a corresponding `plans/*.md` file exists.
 - Keep changes aligned with the current ADRs; if a task conflicts with them, propose a new ADR instead of silently diverging.
 - When updating project documents, keep them succinct and useful to both human readers and future agents.
 - Prefer explicit status over implied status. If work is partial, record what is done and what remains.
+- Treat examples, commands, and file paths in project docs as factual commitments. Do not add speculative setup steps or nonexistent scripts just to make documents look complete.

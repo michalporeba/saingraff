@@ -1,0 +1,7 @@
+@prefix sg: <https://saingraff.org/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Curated starting-point facts belong in this file.
+# Use it to define stable seed entities and lookup hints that drive ingestion.
+# Do not store bulk harvested source facts here.
+

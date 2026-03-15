@@ -8,6 +8,8 @@ Information about Welsh music exists across many public sources, but it is fragm
 
 The project covers music in Wales broadly, while giving explicit attention to the distinct role of Welsh-language music and its cultural networks.
 
+The intended users are researchers, curators, and technically minded readers who want to trace how people, works, places, events, and traditions relate to one another across Welsh musical life.
+
 ## Initial scope
 
 The first implementation phase is metadata-graph first. It focuses on building a reliable, provenance-rich graph around:
@@ -20,6 +22,8 @@ The first implementation phase is metadata-graph first. It focuses on building a
 - relationships such as origin, performance, influence, and location
 
 The initial goal is not exhaustive coverage. It is to establish a usable foundation that can be expanded carefully over time.
+
+Representative source types include linked open data such as Wikidata, library and archive catalogues, cultural collections, and other public reference sources that can be used responsibly.
 
 ## Out of scope for v1
 
@@ -47,6 +51,8 @@ SainGraff is intended to produce:
 This repository is intended to hold both the graph itself and the tooling used to build and maintain it. The dataset and the process around it are part of the same project.
 
 Work on new features is organized through AICA. `PLANS.md` will contain the ordered feature roadmap, and individual implementation-ready feature definitions will live in `plans/*.md`.
+
+The data flow is layered. Curated starting-point facts belong in `data/seed/seed.ttl`, source-specific captures and normalized source outputs are retained separately, and the curated project graph is intended to live in `data/graph/saingraff.ttl`.
 
 ## Principles
 
