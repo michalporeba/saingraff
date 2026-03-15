@@ -82,3 +82,17 @@ This document records the current technical decisions for SainGraff. Unless a la
 - Context: Different layers serve different purposes. Without a clear canonical view, contributors may treat raw source data, staging outputs, and curated assertions as equally authoritative.
 - Decision: Treat `data/graph/saingraff.ttl` as the canonical project dataset and `data/seed/seed.ttl` as the canonical restart and discovery input. Raw and staging layers are retained for lineage, replay, and debugging, but are not the main consumer-facing graph.
 - Consequences: Downstream use can rely on one curated graph, and ingestion can restart from a stable seed file, but the project must maintain provenance links so curated assertions can still be traced back through staging and source captures.
+
+## ADR-012: Treat raw source output as local replay data, not repository data
+
+- Status: Accepted
+- Context: Source collection may involve slow network calls, rate limits, throttling, or temporary blocking. The project needs to replay normalization and processing without repeatedly hitting remote services.
+- Decision: Use `data/raw/<source>/` to store the direct results of source searches or fetches for each run. For structured sources this may be query results; for websites it may include fetched page content or similar source-native payloads. `data/raw/` is local-only and must be excluded from git.
+- Consequences: Processing can be rerun offline from previously fetched data, but raw storage is not treated as a published or curated project artifact and must be managed as local cache/history.
+
+## ADR-013: Partition raw and staging artifacts by source run
+
+- Status: Accepted
+- Context: Provenance and replay are clearer when fetched data and normalized outputs can be tied directly to a single execution of a source ingestion process.
+- Decision: Each source run produces one raw artifact set and one staging artifact set, identified by source and timestamp or stable run ID. Raw and staging remain source-partitioned rather than being merged into one rolling file or split immediately per seed entity.
+- Consequences: Replay and traceability stay straightforward, but downstream processing must handle multiple run artifacts over time rather than assuming one source file per source.

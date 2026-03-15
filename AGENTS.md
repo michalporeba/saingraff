@@ -51,8 +51,12 @@ Use project documents in this order:
 ## Data layers
 
 - Put curated starting-point facts in `data/seed/seed.ttl`.
-- Treat `data/raw/<source>/` as append-only source capture storage.
+- Treat `data/raw/<source>/` as append-only local source capture storage.
+- Store direct fetched/search output in `data/raw/<source>/`, such as query results or fetched page content.
+- Keep `data/raw/` out of git; it is for local replay and offline processing, not for versioned curated data.
+- Partition raw artifacts by source run, using a timestamp or stable run ID.
 - Use `data/staging/<source>/` for normalized source-specific RDF that is ready for reconciliation.
+- Partition staging artifacts by source run so they remain traceable to one raw run.
 - Treat `data/graph/saingraff.ttl` as the canonical curated graph for the project.
 - Do not mix raw harvested observations into `data/seed/seed.ttl`.
 - Do not treat raw or staging outputs as the final project graph.
@@ -65,3 +69,4 @@ Use project documents in this order:
 - Prefer explicit status over implied status. If work is partial, record what is done and what remains.
 - Treat examples, commands, and file paths in project docs as factual commitments. Do not add speculative setup steps or nonexistent scripts just to make documents look complete.
 - Validate ontology and seed changes with `uv run python scripts/validate_rdf.py` before building ingestion work on top of them.
+- Use `uv run python scripts/ingest_wikidata_raw.py` for the first raw-only Wikidata acquisition flow.

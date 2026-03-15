@@ -54,6 +54,8 @@ Work on new features is organized through AICA. `PLANS.md` will contain the orde
 
 The data flow is layered. Curated starting-point facts belong in `data/seed/seed.ttl`, source-specific captures and normalized source outputs are retained separately, and the curated project graph is intended to live in `data/graph/saingraff.ttl`.
 
+`data/raw/` is a local replay/cache layer for fetched search results and source responses. It is kept outside version control so data processing can be repeated without unnecessary network access or pressure on remote sources.
+
 ## Principles
 
 - prefer open, linkable data where licensing allows
