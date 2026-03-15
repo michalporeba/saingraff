@@ -1,0 +1,61 @@
+# SainGraff
+
+SainGraff, "Sound Graph", is an open linked-data project for music in Wales. It aims to build a curated RDF knowledge graph that makes Welsh musical life easier to explore, connect, and study.
+
+## Purpose
+
+Information about Welsh music exists across many public sources, but it is fragmented, inconsistent, and rarely available as a single open dataset ready for analysis. SainGraff exists to bring that material together into a source-aware graph that can support research, curation, and future enrichment.
+
+The project covers music in Wales broadly, while giving explicit attention to the distinct role of Welsh-language music and its cultural networks.
+
+## Initial scope
+
+The first implementation phase is metadata-graph first. It focuses on building a reliable, provenance-rich graph around:
+
+- artists and groups
+- works and releases
+- venues, events, and places
+- genres and instruments
+- sources and external identifiers
+- relationships such as origin, performance, influence, and location
+
+The initial goal is not exhaustive coverage. It is to establish a usable foundation that can be expanded carefully over time.
+
+## Out of scope for v1
+
+The first phase does not aim to deliver:
+
+- full lyrics or song-text capture
+- broad archival digitisation
+- exhaustive melody or tune-level coverage
+- complete representation of every Welsh music source
+
+These may become later features once the core graph, provenance model, and ingestion workflow are in place.
+
+## Outcomes
+
+SainGraff is intended to produce:
+
+- an open RDF knowledge graph in Turtle format
+- a project-specific ontology that can evolve with the dataset
+- source-aware ingestion and reconciliation workflows
+- append-oriented data processing that preserves how the graph develops
+- a solid base for analysis, linking, and future public data publication
+
+## Project shape
+
+This repository is intended to hold both the graph itself and the tooling used to build and maintain it. The dataset and the process around it are part of the same project.
+
+Work on new features is organized through AICA. `PLANS.md` will contain the ordered feature roadmap, and individual implementation-ready feature definitions will live in `plans/*.md`.
+
+## Principles
+
+- prefer open, linkable data where licensing allows
+- keep provenance and source lineage visible
+- ingest external sources carefully and respectfully
+- avoid destructive rewriting of accumulated data
+- make long-running processing understandable to humans
+
+## Current state
+
+The repository currently contains background project notes in [SAINGRAFF.md](/media/michal/data/code/saingraff/SAINGRAFF.md) and an early ontology draft in [saingraff.ttl](/media/michal/data/code/saingraff/saingraff.ttl). Those files are starting points rather than a complete implementation.
