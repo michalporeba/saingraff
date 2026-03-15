@@ -2,6 +2,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://saingraff.org/ontology#> a owl:Ontology ;
@@ -13,6 +14,16 @@
 sg:Artist a owl:Class ;
     rdfs:label "Artist" ;
     rdfs:comment "A person or group of people who create or perform music." .
+
+sg:PersonArtist a owl:Class ;
+    rdfs:subClassOf sg:Artist ;
+    rdfs:label "Person artist" ;
+    rdfs:comment "An individual person who creates, performs, or contributes to music." .
+
+sg:GroupArtist a owl:Class ;
+    rdfs:subClassOf sg:Artist ;
+    rdfs:label "Group artist" ;
+    rdfs:comment "A band, ensemble, choir, or other named musical group." .
 
 sg:Organisation a owl:Class ;
     rdfs:label "Organisation" ;
@@ -47,8 +58,24 @@ sg:Instrument a owl:Class ;
     rdfs:comment "A musical instrument, particularly those with Welsh cultural significance (e.g., Crwth, Telyn)." .
 
 sg:Source a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
     rdfs:label "Source" ;
     rdfs:comment "A reliable reference for a claim in the knowledge graph (e.g., Book, URL, Album Cover)." .
+
+sg:ExternalResource a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "External resource" ;
+    rdfs:comment "An external website, publication page, catalogue record, or other linkable resource." .
+
+sg:CandidateEntity a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Candidate entity" ;
+    rdfs:comment "A discovered entity candidate from raw or staging data whose identity or type is not yet fully resolved." .
+
+sg:DiscoveryActivity a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Discovery activity" ;
+    rdfs:comment "An ingestion or search activity that discovers source records, candidate entities, or curation inputs." .
 
 ### Properties
 
@@ -71,7 +98,14 @@ sg:locatedIn a owl:ObjectProperty ;
 sg:origin a owl:ObjectProperty ;
     rdfs:label "origin" ;
     rdfs:domain sg:Artist ;
+    rdfs:range sg:Place ;
     rdfs:comment "The place of origin for an artist." .
+
+sg:partOfPlace a owl:ObjectProperty ;
+    rdfs:label "part of place" ;
+    rdfs:domain sg:Place ;
+    rdfs:range sg:Place ;
+    rdfs:comment "Relates a place to a broader containing place." .
 
 sg:genre a owl:ObjectProperty ;
     rdfs:label "genre" ;
@@ -82,6 +116,28 @@ sg:source a owl:ObjectProperty ;
     rdfs:label "has source" ;
     rdfs:comment "Links an entity or a claim to its reliable source." ;
     rdfs:range sg:Source .
+
+sg:hasExternalResource a owl:ObjectProperty ;
+    rdfs:label "has external resource" ;
+    rdfs:range sg:ExternalResource ;
+    rdfs:comment "Links an entity or source to an external resource record rather than attaching a URL literal directly." .
+
+sg:targetUrl a owl:DatatypeProperty ;
+    rdfs:label "target URL" ;
+    rdfs:domain sg:ExternalResource ;
+    rdfs:range xsd:anyURI .
+
+sg:searchTerm a owl:DatatypeProperty ;
+    rdfs:label "search term" ;
+    rdfs:domain sg:DiscoveryActivity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A search term, phrase, or identifier used during discovery." .
+
+sg:searchContext a owl:DatatypeProperty ;
+    rdfs:label "search context" ;
+    rdfs:domain sg:DiscoveryActivity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Free-text context describing what was being searched and why." .
 
 sg:wikidataId a owl:DatatypeProperty ;
     rdfs:label "Wikidata ID" ;
@@ -98,7 +154,3 @@ sg:musicbrainzId a owl:DatatypeProperty ;
 sg:discogsId a owl:DatatypeProperty ;
     rdfs:label "Discogs ID" ;
     rdfs:range xsd:string .
-
-sg:website a owl:DatatypeProperty ;
-    rdfs:label "official website" ;
-    rdfs:range xsd:anyURI .
