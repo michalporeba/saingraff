@@ -67,16 +67,6 @@ sg:ExternalResource a owl:Class ;
     rdfs:label "External resource" ;
     rdfs:comment "An external website, publication page, catalogue record, or other linkable resource." .
 
-sg:CandidateEntity a owl:Class ;
-    rdfs:subClassOf prov:Entity ;
-    rdfs:label "Candidate entity" ;
-    rdfs:comment "A discovered entity candidate from raw or staging data whose identity or type is not yet fully resolved." .
-
-sg:DiscoveryActivity a owl:Class ;
-    rdfs:subClassOf prov:Activity ;
-    rdfs:label "Discovery activity" ;
-    rdfs:comment "An ingestion or search activity that discovers source records, candidate entities, or curation inputs." .
-
 ### Properties
 
 sg:performedBy a owl:ObjectProperty ;
@@ -126,18 +116,6 @@ sg:targetUrl a owl:DatatypeProperty ;
     rdfs:label "target URL" ;
     rdfs:domain sg:ExternalResource ;
     rdfs:range xsd:anyURI .
-
-sg:searchTerm a owl:DatatypeProperty ;
-    rdfs:label "search term" ;
-    rdfs:domain sg:DiscoveryActivity ;
-    rdfs:range xsd:string ;
-    rdfs:comment "A search term, phrase, or identifier used during discovery." .
-
-sg:searchContext a owl:DatatypeProperty ;
-    rdfs:label "search context" ;
-    rdfs:domain sg:DiscoveryActivity ;
-    rdfs:range xsd:string ;
-    rdfs:comment "Free-text context describing what was being searched and why." .
 
 sg:wikidataId a owl:DatatypeProperty ;
     rdfs:label "Wikidata ID" ;

@@ -6,7 +6,7 @@ import sys
 from rdflib import Graph, Literal, RDF, RDFS, OWL, URIRef
 from rdflib.namespace import XSD
 
-from saingraff.common import ONTOLOGY_PATH, SEED_PATH, SG
+from saingraff.common import ONTOLOGY_PATH, PROCESS_ONTOLOGY_PATH, SEED_PATH, SG, SGP
 
 
 CANONICAL_SEED_TYPES = {
@@ -24,8 +24,9 @@ CANONICAL_SEED_TYPES = {
 }
 
 NON_CANONICAL_SEED_TYPES = {
-    SG.CandidateEntity,
-    SG.DiscoveryActivity,
+    SGP.CandidateEntity,
+    SGP.DiscoveryActivity,
+    SGP.SearchOutcome,
     SG.Source,
     SG.ExternalResource,
 }
@@ -41,7 +42,11 @@ def ontology_terms(graph: Graph) -> set[URIRef]:
     terms: set[URIRef] = set()
     allowed_kinds = {OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.Ontology}
     for subject, _, kind in graph.triples((None, RDF.type, None)):
-        if isinstance(subject, URIRef) and str(subject).startswith(str(SG)) and kind in allowed_kinds:
+        if (
+            isinstance(subject, URIRef)
+            and (str(subject).startswith(str(SG)) or str(subject).startswith(str(SGP)))
+            and kind in allowed_kinds
+        ):
             terms.add(subject)
     return terms
 
@@ -85,13 +90,19 @@ def validate_seed_against_ontology(ontology: Graph, seed: Graph) -> list[str]:
 
     for _, predicate, obj in seed:
         for term in (predicate, obj):
-            if isinstance(term, URIRef) and str(term).startswith(str(SG)) and term not in terms:
+            if isinstance(term, URIRef) and (
+                str(term).startswith(str(SG)) or str(term).startswith(str(SGP))
+            ) and term not in terms:
                 errors.append(f"Undefined ontology term used in seed: {term}")
 
     for subject, _, seed_type in seed.triples((None, RDF.type, None)):
         if seed_type in NON_CANONICAL_SEED_TYPES:
             errors.append(f"Seed entity uses non-canonical type {seed_type}: {subject}")
-        if str(seed_type).startswith(str(SG)) and seed_type not in CANONICAL_SEED_TYPES and seed_type not in NON_CANONICAL_SEED_TYPES:
+        if (
+            (str(seed_type).startswith(str(SG)) or str(seed_type).startswith(str(SGP)))
+            and seed_type not in CANONICAL_SEED_TYPES
+            and seed_type not in NON_CANONICAL_SEED_TYPES
+        ):
             errors.append(f"Seed entity uses unsupported seed type {seed_type}: {subject}")
 
     domains: dict[URIRef, set[URIRef]] = defaultdict(set)
@@ -145,6 +156,7 @@ def validate_seed_against_ontology(ontology: Graph, seed: Graph) -> list[str]:
 def run_validation() -> int:
     try:
         ontology = parse_graph(ONTOLOGY_PATH)
+        ontology.parse(PROCESS_ONTOLOGY_PATH, format="turtle")
         seed = parse_graph(SEED_PATH)
     except Exception as exc:  # noqa: BLE001
         print(f"Validation failed during RDF parsing: {exc}", file=sys.stderr)
@@ -159,6 +171,7 @@ def run_validation() -> int:
 
     print("Validation passed.")
     print(f"- Parsed ontology: {ONTOLOGY_PATH.name}")
+    print(f"- Parsed process ontology: {PROCESS_ONTOLOGY_PATH.name}")
     print(f"- Parsed seed: {SEED_PATH.relative_to(SEED_PATH.parents[2])}")
     print(f"- Ontology triples: {len(ontology)}")
     print(f"- Seed triples: {len(seed)}")

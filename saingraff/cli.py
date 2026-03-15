@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 
 from saingraff.ingest_wikidata_raw import IngestOptions, run_ingestion
+from saingraff.stage_wikidata import StageOptions, run_stage
 from saingraff.validate import run_validation
 
 
@@ -29,6 +30,15 @@ def build_parser() -> argparse.ArgumentParser:
     raw_parser.add_argument("--reprocess", action="store_true", help="Reprocess seeds even if prior manifests show them as processed.")
     raw_parser.set_defaults(func=run_wikidata_raw)
 
+    stage_parser = subparsers.add_parser("stage", help="Run source normalization commands.")
+    stage_subparsers = stage_parser.add_subparsers(dest="stage_source", required=True)
+
+    stage_wikidata_parser = stage_subparsers.add_parser("wikidata", help="Normalize raw Wikidata runs into staging RDF.")
+    stage_wikidata_parser.add_argument("--run-id", default=None, help="Specific raw run ID to stage.")
+    stage_wikidata_parser.add_argument("--latest", action="store_true", help="Stage the latest raw run.")
+    stage_wikidata_parser.add_argument("--all", action="store_true", dest="all_runs", help="Stage all raw runs.")
+    stage_wikidata_parser.set_defaults(func=run_wikidata_stage)
+
     return parser
 
 
@@ -43,6 +53,15 @@ def run_wikidata_raw(args: argparse.Namespace) -> int:
         only_seed=args.only_seed,
     )
     return run_ingestion(options)
+
+
+def run_wikidata_stage(args: argparse.Namespace) -> int:
+    options = StageOptions(
+        run_id=args.run_id,
+        latest=args.latest,
+        all_runs=args.all_runs,
+    )
+    return run_stage(options)
 
 
 def main(argv: list[str] | None = None) -> int:

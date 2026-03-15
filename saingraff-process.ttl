@@ -1,0 +1,78 @@
+@prefix sgp: <https://saingraff.org/process#> .
+@prefix sg: <https://saingraff.org/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://saingraff.org/process#> a owl:Ontology ;
+    rdfs:label "SainGraff Process Ontology" ;
+    rdfs:comment "A process ontology for ingestion, discovery, staging, and workflow support in SainGraff." .
+
+sgp:CandidateEntity a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Candidate entity" ;
+    rdfs:comment "A discovered entity candidate from raw or staging data whose identity or type is not yet fully resolved." .
+
+sgp:SearchOutcome a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Search outcome" ;
+    rdfs:comment "The recorded outcome of one source search attempt for one seed entity." .
+
+sgp:DiscoveryActivity a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Discovery activity" ;
+    rdfs:comment "An ingestion or search activity that discovers source records, candidate entities, or curation inputs." .
+
+sgp:searchTerm a owl:DatatypeProperty ;
+    rdfs:label "search term" ;
+    rdfs:domain sgp:DiscoveryActivity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A search term, phrase, or identifier used during discovery." .
+
+sgp:searchContext a owl:DatatypeProperty ;
+    rdfs:label "search context" ;
+    rdfs:domain sgp:DiscoveryActivity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Free-text context describing what was being searched and why." .
+
+sgp:queryTerm a owl:DatatypeProperty ;
+    rdfs:label "query term" ;
+    rdfs:domain sgp:SearchOutcome ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The concrete search term or identifier used for one source lookup." .
+
+sgp:queryLanguage a owl:DatatypeProperty ;
+    rdfs:label "query language" ;
+    rdfs:domain sgp:SearchOutcome ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The language parameter used for one source lookup when applicable." .
+
+sgp:processingStatus a owl:DatatypeProperty ;
+    rdfs:label "processing status" ;
+    rdfs:domain sgp:SearchOutcome ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Whether a search attempt was processed, skipped, or errored." .
+
+sgp:matchOutcome a owl:DatatypeProperty ;
+    rdfs:label "match outcome" ;
+    rdfs:domain sgp:SearchOutcome ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The match category for a source lookup, such as single-match, multi-match, or no-match." .
+
+sgp:reason a owl:DatatypeProperty ;
+    rdfs:label "reason" ;
+    rdfs:domain sgp:SearchOutcome ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A short reason for a skipped or errored search outcome." .
+
+sgp:forSeed a owl:ObjectProperty ;
+    rdfs:label "for seed" ;
+    rdfs:range sg:Artist , sg:Organisation , sg:Release , sg:Work , sg:Venue , sg:Event , sg:Place , sg:Genre , sg:Instrument ;
+    rdfs:comment "Links a search outcome to the canonical seed entity it was run for." .
+
+sgp:hasCandidate a owl:ObjectProperty ;
+    rdfs:label "has candidate" ;
+    rdfs:domain sgp:SearchOutcome ;
+    rdfs:range sgp:CandidateEntity ;
+    rdfs:comment "Links a search outcome to one of the candidate entities returned by that search." .

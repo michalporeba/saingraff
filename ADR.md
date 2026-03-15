@@ -96,3 +96,10 @@ This document records the current technical decisions for SainGraff. Unless a la
 - Context: Provenance and replay are clearer when fetched data and normalized outputs can be tied directly to a single execution of a source ingestion process.
 - Decision: Each source run produces one raw artifact set and one staging artifact set, identified by source and timestamp or stable run ID. Raw and staging remain source-partitioned rather than being merged into one rolling file or split immediately per seed entity.
 - Consequences: Replay and traceability stay straightforward, but downstream processing must handle multiple run artifacts over time rather than assuming one source file per source.
+
+## ADR-014: Separate domain and process ontology namespaces
+
+- Status: Accepted
+- Context: The main SainGraff ontology should focus on domain concepts such as artists, places, works, venues, and sources. Search, discovery, staging, and workflow support concepts are different in character and should not obscure the principal graph model.
+- Decision: Keep domain concepts in the `sg:` namespace and split process/discovery concepts into a separate `sgp:` namespace and ontology file. Use `PascalCase` for classes and `lowerCamelCase` for properties consistently across both namespaces.
+- Consequences: The domain ontology stays cleaner and easier to reason about, while staging and ingestion code must use two namespaces explicitly and validation must cover both ontology files.

@@ -72,6 +72,12 @@ Run raw Wikidata acquisition:
 uv run python -m saingraff.cli ingest wikidata raw
 ```
 
+Normalize raw Wikidata runs into staging RDF:
+
+```bash
+uv run python -m saingraff.cli stage wikidata
+```
+
 Useful controls for source acquisition include:
 
 - `--max-runtime-seconds`
@@ -99,3 +105,4 @@ uv run python -m saingraff.cli ingest wikidata raw --max-runtime-seconds 60 --ma
 ## Current state
 
 The repository currently contains background project notes in [SAINGRAFF.md](/media/michal/data/code/saingraff/SAINGRAFF.md) and an early ontology draft in [saingraff.ttl](/media/michal/data/code/saingraff/saingraff.ttl). Those files are starting points rather than a complete implementation.
+The ontology is now split between [saingraff.ttl](/media/michal/data/code/saingraff/saingraff.ttl) for domain concepts and [saingraff-process.ttl](/media/michal/data/code/saingraff/saingraff-process.ttl) for discovery and processing concepts.
