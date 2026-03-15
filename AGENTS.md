@@ -64,3 +64,4 @@ Use project documents in this order:
 - When updating project documents, keep them succinct and useful to both human readers and future agents.
 - Prefer explicit status over implied status. If work is partial, record what is done and what remains.
 - Treat examples, commands, and file paths in project docs as factual commitments. Do not add speculative setup steps or nonexistent scripts just to make documents look complete.
+- Validate ontology and seed changes with `uv run python scripts/validate_rdf.py` before building ingestion work on top of them.
