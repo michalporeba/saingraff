@@ -56,6 +56,38 @@ The data flow is layered. Curated starting-point facts belong in `data/seed/seed
 
 `data/raw/` is a local replay/cache layer for fetched search results and source responses. It is kept outside version control so data processing can be repeated without unnecessary network access or pressure on remote sources.
 
+## CLI
+
+The local tooling is run through the shared `saingraff` CLI using `uv`.
+
+Validate the ontology and seed data:
+
+```bash
+uv run python -m saingraff.cli validate
+```
+
+Run raw Wikidata acquisition:
+
+```bash
+uv run python -m saingraff.cli ingest wikidata raw
+```
+
+Useful controls for source acquisition include:
+
+- `--max-runtime-seconds`
+- `--max-seeds`
+- `--sleep-min-seconds`
+- `--sleep-max-seconds`
+- `--request-timeout-seconds`
+- `--only-seed`
+- `--reprocess`
+
+Example:
+
+```bash
+uv run python -m saingraff.cli ingest wikidata raw --max-runtime-seconds 60 --max-seeds 5
+```
+
 ## Principles
 
 - prefer open, linkable data where licensing allows
