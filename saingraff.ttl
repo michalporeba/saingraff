@@ -1,4 +1,5 @@
 @prefix sg: <https://saingraff.org/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -12,6 +13,10 @@
 sg:Artist a owl:Class ;
     rdfs:label "Artist" ;
     rdfs:comment "A person or group of people who create or perform music." .
+
+sg:Organisation a owl:Class ;
+    rdfs:label "Organisation" ;
+    rdfs:comment "An organisation connected to musical activity, curation, publishing, or promotion." .
 
 sg:Release a owl:Class ;
     rdfs:label "Release" ;
@@ -28,6 +33,10 @@ sg:Venue a owl:Class ;
 sg:Event a owl:Class ;
     rdfs:label "Event" ;
     rdfs:comment "A specific musical occurrence, such as a concert or Eisteddfod." .
+
+sg:Place a owl:Class ;
+    rdfs:label "Place" ;
+    rdfs:comment "A named place such as a town, city, village, or region." .
 
 sg:Genre a owl:Class ;
     rdfs:label "Genre" ;
@@ -55,7 +64,8 @@ sg:releasedIn a owl:DatatypeProperty ;
 
 sg:locatedIn a owl:ObjectProperty ;
     rdfs:label "located in" ;
-    rdfs:domain sg:Venue , sg:Event ;
+    rdfs:domain sg:Venue , sg:Event , sg:Organisation ;
+    rdfs:range sg:Place ;
     rdfs:comment "The geographical location of a venue or event (e.g., a village, town, or county in Wales)." .
 
 sg:origin a owl:ObjectProperty ;

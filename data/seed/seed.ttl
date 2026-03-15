@@ -1,3 +1,4 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix sg: <https://saingraff.org/ontology#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
@@ -5,3 +6,58 @@
 # Use it to define stable seed entities and lookup hints that drive ingestion.
 # Do not store bulk harvested source facts here.
 
+<https://saingraff.org/entity/calan> a sg:Artist ;
+    rdfs:label "Calan" .
+
+<https://saingraff.org/entity/ceri-rhys-matthews> a sg:Artist ;
+    rdfs:label "Ceri Rhys Matthews" .
+
+<https://saingraff.org/entity/rhodri-davies> a sg:Artist ;
+    rdfs:label "Rhodri Davies" .
+
+<https://saingraff.org/entity/sesiwn-fawr-dolgellau> a sg:Event ;
+    rdfs:label "Sesiwn Fawr Dolgellau" ;
+    sg:locatedIn <https://saingraff.org/entity/dolgellau> .
+
+<https://saingraff.org/entity/jonathan-shorland> a sg:Artist ;
+    rdfs:label "Jonathan Shorland" .
+
+<https://saingraff.org/entity/bwncath> a sg:Artist ;
+    rdfs:label "Bwncath" .
+
+<https://saingraff.org/entity/karl-jenkins> a sg:Artist ;
+    rdfs:label "Karl Jenkins" .
+
+<https://saingraff.org/entity/ty-gwerin> a sg:Venue ;
+    rdfs:label "Ty Gwerin"@cy ;
+    sg:locatedIn <https://saingraff.org/entity/dolgellau> .
+
+<https://saingraff.org/entity/ty-cerdd> a sg:Organisation ;
+    rdfs:label "Tŷ Cerdd"@cy ;
+    rdfs:label "Ty Cerdd" ;
+    sg:locatedIn <https://saingraff.org/entity/cardiff> .
+
+<https://saingraff.org/entity/trac-cymru> a sg:Organisation ;
+    rdfs:label "Trac Cymru" .
+
+<https://saingraff.org/entity/sain-records> a sg:Organisation ;
+    rdfs:label "Sain Records" .
+
+<https://saingraff.org/entity/fernhill> a sg:Artist ;
+    rdfs:label "Fernhill" .
+
+<https://saingraff.org/entity/ar-log> a sg:Artist ;
+    rdfs:label "Ar Log" .
+
+<https://saingraff.org/entity/datblygu> a sg:Artist ;
+    rdfs:label "Datblygu" .
+
+<https://saingraff.org/entity/gruff-rhys> a sg:Artist ;
+    rdfs:label "Gruff Rhys" .
+
+<https://saingraff.org/entity/dolgellau> a sg:Place ;
+    rdfs:label "Dolgellau" .
+
+<https://saingraff.org/entity/cardiff> a sg:Place ;
+    rdfs:label "Cardiff"@en ;
+    rdfs:label "Caerdydd"@cy .
