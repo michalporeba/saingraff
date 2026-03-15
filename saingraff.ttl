@@ -1,0 +1,94 @@
+@prefix sg: <https://saingraff.org/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://saingraff.org/ontology#> a owl:Ontology ;
+    rdfs:label "SainGraff Ontology" ;
+    rdfs:comment "A custom ontology for representing the history and landscape of music in Wales." .
+
+### Classes
+
+sg:Artist a owl:Class ;
+    rdfs:label "Artist" ;
+    rdfs:comment "A person or group of people who create or perform music." .
+
+sg:Release a owl:Class ;
+    rdfs:label "Release" ;
+    rdfs:comment "A musical publication, such as an album, single, or EP." .
+
+sg:Work a owl:Class ;
+    rdfs:label "Work" ;
+    rdfs:comment "A musical composition or song." .
+
+sg:Venue a owl:Class ;
+    rdfs:label "Venue" ;
+    rdfs:comment "A place where musical performances occur." .
+
+sg:Event a owl:Class ;
+    rdfs:label "Event" ;
+    rdfs:comment "A specific musical occurrence, such as a concert or Eisteddfod." .
+
+sg:Genre a owl:Class ;
+    rdfs:label "Genre" ;
+    rdfs:comment "A musical genre (e.g., Folk, Rock, Classical)." .
+
+sg:Instrument a owl:Class ;
+    rdfs:label "Instrument" ;
+    rdfs:comment "A musical instrument, particularly those with Welsh cultural significance (e.g., Crwth, Telyn)." .
+
+sg:Source a owl:Class ;
+    rdfs:label "Source" ;
+    rdfs:comment "A reliable reference for a claim in the knowledge graph (e.g., Book, URL, Album Cover)." .
+
+### Properties
+
+sg:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by" ;
+    rdfs:domain sg:Work , sg:Release ;
+    rdfs:range sg:Artist .
+
+sg:releasedIn a owl:DatatypeProperty ;
+    rdfs:label "released in" ;
+    rdfs:domain sg:Release ;
+    rdfs:range xsd:gYear .
+
+sg:locatedIn a owl:ObjectProperty ;
+    rdfs:label "located in" ;
+    rdfs:domain sg:Venue , sg:Event ;
+    rdfs:comment "The geographical location of a venue or event (e.g., a village, town, or county in Wales)." .
+
+sg:origin a owl:ObjectProperty ;
+    rdfs:label "origin" ;
+    rdfs:domain sg:Artist ;
+    rdfs:comment "The place of origin for an artist." .
+
+sg:genre a owl:ObjectProperty ;
+    rdfs:label "genre" ;
+    rdfs:domain sg:Artist , sg:Release , sg:Work ;
+    rdfs:range sg:Genre .
+
+sg:source a owl:ObjectProperty ;
+    rdfs:label "has source" ;
+    rdfs:comment "Links an entity or a claim to its reliable source." ;
+    rdfs:range sg:Source .
+
+sg:wikidataId a owl:DatatypeProperty ;
+    rdfs:label "Wikidata ID" ;
+    rdfs:range xsd:string .
+
+sg:isniId a owl:DatatypeProperty ;
+    rdfs:label "ISNI ID" ;
+    rdfs:range xsd:string .
+
+sg:musicbrainzId a owl:DatatypeProperty ;
+    rdfs:label "MusicBrainz ID" ;
+    rdfs:range xsd:string .
+
+sg:discogsId a owl:DatatypeProperty ;
+    rdfs:label "Discogs ID" ;
+    rdfs:range xsd:string .
+
+sg:website a owl:DatatypeProperty ;
+    rdfs:label "official website" ;
+    rdfs:range xsd:anyURI .
