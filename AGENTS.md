@@ -58,7 +58,8 @@ Use project documents in this order:
 - Partition raw artifacts by source run, using a timestamp or stable run ID.
 - Use `data/staging/<source>/` for normalized source-specific RDF that is ready for reconciliation.
 - Partition staging artifacts by source run so they remain traceable to one raw run.
-- Treat `data/graph/saingraff.ttl` as the canonical curated graph for the project.
+- Treat `data/graph/saingraff.ttl` as the canonical curated domain graph for the project.
+- Treat `data/graph/saingraff-process.ttl` as the paired process/provenance graph for the project.
 - Do not mix raw harvested observations into `data/seed/seed.ttl`.
 - Do not treat raw or staging outputs as the final project graph.
 
@@ -74,3 +75,4 @@ Use project documents in this order:
 - Use `uv run python -m saingraff.cli ingest wikidata crawl` for iterative raw crawling from seeds and previously discovered frontier nodes.
 - In the Wikidata crawl, only promote discovered candidates into frontier when they show music or Wales relevance; do not treat every linked QID as eligible.
 - Use `uv run python -m saingraff.cli stage wikidata` to normalize raw Wikidata runs into staging RDF.
+- Use `uv run python -m saingraff.cli graph build --all-staging` to assemble the current split graph outputs from seed and staged source data.

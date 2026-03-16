@@ -76,3 +76,45 @@ sgp:hasCandidate a owl:ObjectProperty ;
     rdfs:domain sgp:SearchOutcome ;
     rdfs:range sgp:CandidateEntity ;
     rdfs:comment "Links a search outcome to one of the candidate entities returned by that search." .
+
+sgp:musicRelevance a owl:DatatypeProperty ;
+    rdfs:label "music relevance" ;
+    rdfs:domain sgp:CandidateEntity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Whether a discovered candidate is relevant to music for crawl and curation purposes." .
+
+sgp:walesRelevance a owl:DatatypeProperty ;
+    rdfs:label "Wales relevance" ;
+    rdfs:domain sgp:CandidateEntity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Whether a discovered candidate is relevant to Wales for crawl and curation purposes." .
+
+sgp:combinedRelevance a owl:DatatypeProperty ;
+    rdfs:label "combined relevance" ;
+    rdfs:domain sgp:CandidateEntity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Combined music/Wales relevance classification such as both, music-only, or wales-only." .
+
+sgp:frontierEligible a owl:DatatypeProperty ;
+    rdfs:label "frontier eligible" ;
+    rdfs:domain sgp:CandidateEntity ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Whether a discovered candidate was promoted into crawl frontier." .
+
+sgp:eligibilityReason a owl:DatatypeProperty ;
+    rdfs:label "eligibility reason" ;
+    rdfs:domain sgp:CandidateEntity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A short reason explaining why a candidate was or was not promoted into crawl frontier." .
+
+sgp:discoveredFrom a owl:DatatypeProperty ;
+    rdfs:label "discovered from" ;
+    rdfs:domain sgp:CandidateEntity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The frontier key or other discovery context that yielded the candidate." .
+
+sgp:sourceProperty a owl:DatatypeProperty ;
+    rdfs:label "source property" ;
+    rdfs:domain sgp:CandidateEntity ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A source-specific property identifier that led to discovery of the candidate." .

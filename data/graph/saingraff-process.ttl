@@ -1,0 +1,570 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sgp: <https://saingraff.org/process#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/1> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ar-log__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/ar-log> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Ar Log" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/10> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/gruff-rhys> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Gruff Rhys" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/11> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-jonathan-shorland__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/jonathan-shorland> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Jonathan Shorland" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/12> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-karl-jenkins__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/karl-jenkins> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Karl Jenkins" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/13> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-rhodri-davies__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/rhodri-davies> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Rhodri Davies" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/14> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-sain-records__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/sain-records> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Sain Records" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/15> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-sesiwn-fawr-dolgellau__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/sesiwn-fawr-dolgellau> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Sesiwn Fawr Dolgellau" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/16> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-trac-cymru__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/trac-cymru> ;
+    sgp:matchOutcome "no-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Trac Cymru" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/17> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-cerdd__label_cy-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/ty-cerdd> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "cy" ;
+    sgp:queryTerm "Tŷ Cerdd" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/18> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-cerdd__label_en_2-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/ty-cerdd> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Ty Cerdd" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/19> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-gwerin__label_cy-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/ty-gwerin> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:queryLanguage "cy" ;
+    sgp:queryTerm "Ty Gwerin" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/2> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-bwncath__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/bwncath> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Bwncath" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/3> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-calan__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/calan> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Calan" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/4> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-cardiff__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/cardiff> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Cardiff" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/5> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-cardiff__label_cy_2-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/cardiff> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "cy" ;
+    sgp:queryTerm "Caerdydd" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/6> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ceri-rhys-matthews__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/ceri-rhys-matthews> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Ceri Rhys Matthews" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/7> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-datblygu__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/datblygu> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Datblygu" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/8> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-dolgellau__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/dolgellau> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Dolgellau" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/search/9> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-fernhill__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/fernhill> ;
+    sgp:matchOutcome "multi-match" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Fernhill" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203720Z/search/1> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T203720Z/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T203720Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/gruff-rhys> ;
+    sgp:hasCandidate <https://saingraff.org/staging/wikidata/run/20260315T203720Z/candidate/Q3050590> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:processingStatus "processed" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Gruff Rhys" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203729Z/search/1> prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T203729Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/gruff-rhys> ;
+    sgp:processingStatus "skipped" ;
+    sgp:reason "already-processed" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/search/1> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/gruff-rhys> ;
+    sgp:hasCandidate <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/candidate/Q3050590> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:processingStatus "processed" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Gruff Rhys" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/search/1> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/activity/discovery> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:processingStatus "processed" ;
+    sgp:queryTerm "Q3050590" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212755Z/search/1> prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T212755Z/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/gruff-rhys> ;
+    sgp:processingStatus "skipped" ;
+    sgp:reason "already-processed" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/search/1> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/activity/discovery> ;
+    sgp:forSeed <https://saingraff.org/entity/gruff-rhys> ;
+    sgp:hasCandidate <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/candidate/Q3050590> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:processingStatus "processed" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Gruff Rhys" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/search/1> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:hasCandidate <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q11366>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q145>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q17172850>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q177220>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q2526255>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q3050590>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q385558>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q6607>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q753110>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q990103> ;
+    sgp:matchOutcome "single-match" ;
+    sgp:processingStatus "processed" ;
+    sgp:queryTerm "Q3050590" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203720Z/candidate/Q3050590> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T203720Z/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T203720Z/activity/discovery> ;
+    sgp:combinedRelevance "unknown" ;
+    sgp:discoveredFrom "seed:https://saingraff.org/entity/gruff-rhys" ;
+    sgp:eligibilityReason "raw-search-hit" ;
+    sgp:frontierEligible false ;
+    sgp:musicRelevance "unknown" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Gruff Rhys" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203729Z/activity/discovery> prov:endedAtTime "2026-03-15T20:37:29.741569+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-15T20:37:29.741456+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260315T203729Z/raw/manifest> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts.",
+        "max_seeds=1",
+        "only_seed=gruff-rhys",
+        "reprocess=False",
+        "request_timeout_seconds=30.0",
+        "sleep_max_seconds=0.0",
+        "sleep_min_seconds=0.0" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203729Z/raw/manifest> prov:atLocation "data/raw/wikidata/20260315T203729Z/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/candidate/Q3050590> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/activity/discovery> ;
+    sgp:combinedRelevance "unknown" ;
+    sgp:discoveredFrom "seed:https://saingraff.org/entity/gruff-rhys" ;
+    sgp:eligibilityReason "raw-search-hit" ;
+    sgp:frontierEligible false ;
+    sgp:musicRelevance "unknown" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Gruff Rhys" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/activity/discovery> prov:endedAtTime "2026-03-15T21:27:38.540531+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-15T21:27:38.035955+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/raw/manifest>,
+        <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/raw/responses-q3050590__id-json> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts.",
+        "max_depth=1",
+        "max_seeds=1",
+        "only_seed=gruff-rhys",
+        "reprocess=False",
+        "request_timeout_seconds=30.0",
+        "sleep_max_seconds=0.0",
+        "sleep_min_seconds=0.0" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212755Z/activity/discovery> prov:endedAtTime "2026-03-15T21:27:55.507448+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-15T21:27:55.507315+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260315T212755Z/raw/manifest> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts.",
+        "only_seed=gruff-rhys",
+        "reprocess=False",
+        "request_timeout_seconds=30.0",
+        "sleep_max_seconds=1.5",
+        "sleep_min_seconds=0.5" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212755Z/raw/manifest> prov:atLocation "data/raw/wikidata/20260315T212755Z/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/candidate/Q3050590> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/entity/Q3050590> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/activity/discovery> ;
+    sgp:combinedRelevance "both" ;
+    sgp:discoveredFrom "seed:https://saingraff.org/entity/gruff-rhys" ;
+    sgp:eligibilityReason "seed-search-qid" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:queryLanguage "en" ;
+    sgp:queryTerm "Gruff Rhys" ;
+    sgp:walesRelevance "yes" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q11366> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q11366> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "music-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P136" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:sourceProperty "P136" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q145> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q145> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "wales-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P27" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "unknown" ;
+    sgp:sourceProperty "P27" ;
+    sgp:walesRelevance "yes" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q17172850> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q17172850> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "music-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P1303" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:sourceProperty "P1303" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q177220> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q177220> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "music-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P106" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:sourceProperty "P106" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q2526255> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q2526255> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "music-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P106" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:sourceProperty "P106" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q3050590> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q3050590> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "both" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "entity-classified" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:walesRelevance "yes" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q385558> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q385558> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "music-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P264" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:sourceProperty "P264" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q6607> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q6607> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "music-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P1303" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:sourceProperty "P1303" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q753110> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q753110> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "music-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P106" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "yes" ;
+    sgp:sourceProperty "P106" ;
+    sgp:walesRelevance "unknown" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q990103> prov:specializationOf <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q990103> ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> ;
+    sgp:combinedRelevance "wales-only" ;
+    sgp:discoveredFrom "wikidata:Q3050590" ;
+    sgp:eligibilityReason "allowlisted-property:P19" ;
+    sgp:frontierEligible true ;
+    sgp:musicRelevance "unknown" ;
+    sgp:sourceProperty "P19" ;
+    sgp:walesRelevance "yes" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q11366> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q145> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q17172850> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q177220> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q2526255> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q3050590> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q385558> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q6607> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q753110> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/entity/Q990103> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ar-log__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/ar-log__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-bwncath__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/bwncath__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-calan__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/calan__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-cardiff__label_cy_2-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/cardiff__label_cy_2.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-cardiff__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/cardiff__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ceri-rhys-matthews__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/ceri-rhys-matthews__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-datblygu__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/datblygu__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-dolgellau__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/dolgellau__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-fernhill__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/fernhill__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-gruff-rhys__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/gruff-rhys__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-jonathan-shorland__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/jonathan-shorland__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-karl-jenkins__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/karl-jenkins__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-rhodri-davies__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/rhodri-davies__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-sain-records__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/sain-records__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-sesiwn-fawr-dolgellau__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/sesiwn-fawr-dolgellau__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-trac-cymru__label_en-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/trac-cymru__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-cerdd__label_cy-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/ty-cerdd__label_cy.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-cerdd__label_en_2-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/ty-cerdd__label_en_2.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-gwerin__label_cy-json> prov:atLocation "data/raw/wikidata/20260315T190936Z/responses/ty-gwerin__label_cy.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203720Z/activity/discovery> prov:endedAtTime "2026-03-15T20:37:20.723377+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-15T20:37:20.386723+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260315T203720Z/raw/manifest>,
+        <https://saingraff.org/staging/wikidata/run/20260315T203720Z/raw/responses-gruff-rhys__label_en-json> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts.",
+        "max_seeds=1",
+        "only_seed=gruff-rhys",
+        "reprocess=True",
+        "request_timeout_seconds=30.0",
+        "sleep_max_seconds=0.0",
+        "sleep_min_seconds=0.0" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203720Z/raw/manifest> prov:atLocation "data/raw/wikidata/20260315T203720Z/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/activity/discovery> prov:endedAtTime "2026-03-15T21:27:38.035554+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-15T21:27:37.787968+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/raw/manifest>,
+        <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/raw/responses-gruff-rhys__label_en-json> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts.",
+        "max_depth=1",
+        "max_seeds=1",
+        "only_seed=gruff-rhys",
+        "reprocess=False",
+        "request_timeout_seconds=30.0",
+        "sleep_max_seconds=0.0",
+        "sleep_min_seconds=0.0" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/raw/manifest> prov:atLocation "data/raw/wikidata/crawls/20260315T212737Z/pass-00/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/raw/manifest> prov:atLocation "data/raw/wikidata/crawls/20260315T212737Z/pass-01/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/raw/responses-q3050590__id-json> prov:atLocation "data/raw/wikidata/crawls/20260315T212737Z/pass-01/responses/q3050590__id.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-01/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/entity/Q3050590> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/responses-gruff-rhys__label_en-json> ;
+    prov:wasGeneratedBy <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/activity/discovery> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/manifest> prov:atLocation "data/raw/wikidata/crawls/20260316T182109Z/pass-00/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/manifest> prov:atLocation "data/raw/wikidata/crawls/20260316T182109Z/pass-01/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260315T203720Z/raw/responses-gruff-rhys__label_en-json> prov:atLocation "data/raw/wikidata/20260315T203720Z/responses/gruff-rhys__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T203720Z/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/raw/responses-gruff-rhys__label_en-json> prov:atLocation "data/raw/wikidata/crawls/20260315T212737Z/pass-00/responses/gruff-rhys__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260315T212737Z-pass-00/raw/manifest> .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/activity/discovery> prov:endedAtTime "2026-03-16T18:21:09.731833+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-16T18:21:09.442148+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/manifest>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/responses-gruff-rhys__label_en-json> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts.",
+        "max_depth=1",
+        "max_seeds=1",
+        "only_seed=gruff-rhys",
+        "reprocess=True",
+        "request_timeout_seconds=30.0",
+        "sleep_max_seconds=0.0",
+        "sleep_min_seconds=0.0" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/responses-gruff-rhys__label_en-json> prov:atLocation "data/raw/wikidata/crawls/20260316T182109Z/pass-00/responses/gruff-rhys__label_en.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/raw/manifest> .
+
+<https://saingraff.org/entity/gruff-rhys> prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/entity/Q3050590> .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/activity/discovery> prov:startedAtTime "2026-03-15T19:09:36.182555+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ar-log__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-bwncath__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-calan__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-cardiff__label_cy_2-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-cardiff__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ceri-rhys-matthews__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-datblygu__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-dolgellau__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-fernhill__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-gruff-rhys__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-jonathan-shorland__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-karl-jenkins__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-rhodri-davies__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-sain-records__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-sesiwn-fawr-dolgellau__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-trac-cymru__label_en-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-cerdd__label_cy-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-cerdd__label_en_2-json>,
+        <https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/responses-ty-gwerin__label_cy-json> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts." .
+
+<https://saingraff.org/staging/wikidata/run/20260315T190936Z/raw/manifest> prov:atLocation "data/raw/wikidata/20260315T190936Z/manifest.json" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/activity/discovery> prov:endedAtTime "2026-03-16T18:21:10.171263+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-03-16T18:21:09.732598+00:00"^^xsd:dateTime ;
+    prov:used <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/manifest>,
+        <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> ;
+    sgp:searchContext "Wikidata discovery run reconstructed from local raw artifacts.",
+        "max_depth=1",
+        "max_seeds=1",
+        "only_seed=gruff-rhys",
+        "reprocess=True",
+        "request_timeout_seconds=30.0",
+        "sleep_max_seconds=0.0",
+        "sleep_min_seconds=0.0" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/responses-q3050590__id-json> prov:atLocation "data/raw/wikidata/crawls/20260316T182109Z/pass-01/responses/q3050590__id.json" ;
+    prov:wasDerivedFrom <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/raw/manifest> .
+

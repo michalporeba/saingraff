@@ -52,7 +52,7 @@ This repository is intended to hold both the graph itself and the tooling used t
 
 Work on new features is organized through AICA. `PLANS.md` will contain the ordered feature roadmap, and individual implementation-ready feature definitions will live in `plans/*.md`.
 
-The data flow is layered. Curated starting-point facts belong in `data/seed/seed.ttl`, source-specific captures and normalized source outputs are retained separately, and the curated project graph is intended to live in `data/graph/saingraff.ttl`.
+The data flow is layered. Curated starting-point facts belong in `data/seed/seed.ttl`, source-specific captures and normalized source outputs are retained separately, and the curated project graph is split into `data/graph/saingraff.ttl` for domain entities and `data/graph/saingraff-process.ttl` for process and provenance material.
 
 `data/raw/` is a local replay/cache layer for fetched search results and source responses. It is kept outside version control so data processing can be repeated without unnecessary network access or pressure on remote sources.
 
@@ -84,6 +84,12 @@ Normalize raw Wikidata runs into staging RDF:
 uv run python -m saingraff.cli stage wikidata
 ```
 
+Build the canonical graph from seed plus staging data:
+
+```bash
+uv run python -m saingraff.cli graph build --all-staging
+```
+
 Useful controls for source acquisition include:
 
 - `--max-runtime-seconds`
@@ -102,6 +108,8 @@ uv run python -m saingraff.cli ingest wikidata raw --max-runtime-seconds 60 --ma
 ```
 
 The crawl command uses pass 0 for seed entities and later passes for newly discovered Wikidata QIDs. It writes per-pass raw manifests and `candidate-state.json` files under `data/raw/wikidata/crawls/`, and only promotes candidates into the next frontier when they carry music or Wales relevance signals.
+
+The staging command now stages both one-pass raw runs and crawl passes. For crawl passes it preserves candidate relevance and emits normalized source-specific Wikidata entities alongside process records. The graph build command then enriches seeded canonical entities conservatively from those staged records and writes `data/graph/saingraff.ttl` for the analysis-friendly `sg:` graph and `data/graph/saingraff-process.ttl` for `sgp:` and provenance data.
 
 ## Principles
 

@@ -1,0 +1,66 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sg: <https://saingraff.org/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://saingraff.org/entity/ar-log> a sg:GroupArtist ;
+    rdfs:label "Ar Log" .
+
+<https://saingraff.org/entity/bwncath> a sg:GroupArtist ;
+    rdfs:label "Bwncath" .
+
+<https://saingraff.org/entity/calan> a sg:GroupArtist ;
+    rdfs:label "Calan" .
+
+<https://saingraff.org/entity/ceri-rhys-matthews> a sg:PersonArtist ;
+    rdfs:label "Ceri Rhys Matthews" .
+
+<https://saingraff.org/entity/datblygu> a sg:GroupArtist ;
+    rdfs:label "Datblygu" .
+
+<https://saingraff.org/entity/fernhill> a sg:GroupArtist ;
+    rdfs:label "Fernhill" .
+
+<https://saingraff.org/entity/gruff-rhys> a sg:PersonArtist ;
+    rdfs:label "Gruff Rhys" ;
+    rdfs:comment "Welsh musician and filmmaker" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590> ;
+    sg:wikidataId "Q3050590" .
+
+<https://saingraff.org/entity/jonathan-shorland> a sg:PersonArtist ;
+    rdfs:label "Jonathan Shorland" .
+
+<https://saingraff.org/entity/karl-jenkins> a sg:PersonArtist ;
+    rdfs:label "Karl Jenkins" .
+
+<https://saingraff.org/entity/rhodri-davies> a sg:PersonArtist ;
+    rdfs:label "Rhodri Davies" .
+
+<https://saingraff.org/entity/sain-records> a sg:Organisation ;
+    rdfs:label "Sain Records" .
+
+<https://saingraff.org/entity/sesiwn-fawr-dolgellau> a sg:Event ;
+    rdfs:label "Sesiwn Fawr Dolgellau" ;
+    sg:locatedIn <https://saingraff.org/entity/dolgellau> .
+
+<https://saingraff.org/entity/trac-cymru> a sg:Organisation ;
+    rdfs:label "Trac Cymru" .
+
+<https://saingraff.org/entity/ty-cerdd> a sg:Organisation ;
+    rdfs:label "Ty Cerdd",
+        "Tŷ Cerdd"@cy ;
+    sg:locatedIn <https://saingraff.org/entity/cardiff> .
+
+<https://saingraff.org/entity/ty-gwerin> a sg:Venue ;
+    rdfs:label "Ty Gwerin"@cy ;
+    sg:locatedIn <https://saingraff.org/entity/dolgellau> .
+
+<https://saingraff.org/entity/cardiff> a sg:Place ;
+    rdfs:label "Caerdydd"@cy,
+        "Cardiff"@en .
+
+<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q3050590"^^xsd:anyURI .
+
+<https://saingraff.org/entity/dolgellau> a sg:Place ;
+    rdfs:label "Dolgellau" .
+

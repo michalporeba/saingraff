@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 
+from saingraff.graph_build import GraphBuildOptions, run_graph_build
 from saingraff.ingest_wikidata_raw import CrawlOptions, IngestOptions, run_crawl, run_ingestion
 from saingraff.stage_wikidata import StageOptions, run_stage
 from saingraff.validate import run_validation
@@ -50,6 +51,13 @@ def build_parser() -> argparse.ArgumentParser:
     stage_wikidata_parser.add_argument("--all", action="store_true", dest="all_runs", help="Stage all raw runs.")
     stage_wikidata_parser.set_defaults(func=run_wikidata_stage)
 
+    graph_parser = subparsers.add_parser("graph", help="Run canonical graph assembly commands.")
+    graph_subparsers = graph_parser.add_subparsers(dest="graph_command", required=True)
+
+    graph_build_parser = graph_subparsers.add_parser("build", help="Build the canonical graph from seed and staging data.")
+    graph_build_parser.add_argument("--all-staging", action="store_true", help="Use all available staging files.")
+    graph_build_parser.set_defaults(func=run_graph_build_command)
+
     return parser
 
 
@@ -87,6 +95,11 @@ def run_wikidata_crawl(args: argparse.Namespace) -> int:
         max_depth=args.max_depth,
     )
     return run_crawl(options)
+
+
+def run_graph_build_command(args: argparse.Namespace) -> int:
+    options = GraphBuildOptions(all_staging=args.all_staging)
+    return run_graph_build(options)
 
 
 def main(argv: list[str] | None = None) -> int:
