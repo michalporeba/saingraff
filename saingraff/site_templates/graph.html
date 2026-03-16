@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>Whole Graph Explorer</h1>
+  <p>Interactive browser-side view of the current domain graph.</p>
+  <div class="controls">
+    <label>
+      Search
+      <input id="search-box" type="search" placeholder="Search labels">
+    </label>
+    <label>
+      Type
+      <select id="type-filter">
+        <option value="">All</option>
+        {% for type_label in type_filters %}
+        <option value="{{ type_label }}">{{ type_label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="checkbox">
+      <input id="show-external" type="checkbox">
+      Show external resources
+    </label>
+  </div>
+  <div id="graph-shell" class="graph-shell">
+    <svg id="graph-canvas" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet"></svg>
+    <aside id="graph-sidebar" class="graph-sidebar">
+      <h2>Selection</h2>
+      <div id="selection-content" class="meta">Choose a node.</div>
+    </aside>
+  </div>
+</section>
+<script src="/assets/graph-view.js"></script>
+{% endblock %}

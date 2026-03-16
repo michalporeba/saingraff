@@ -1,0 +1,188 @@
+{
+  "nodes": [
+    {
+      "id": "https://saingraff.org/entity/ar-log",
+      "label": "Ar Log",
+      "types": [
+        "Group Artist"
+      ],
+      "page_url": "/entities/ar-log.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/bwncath",
+      "label": "Bwncath",
+      "types": [
+        "Group Artist"
+      ],
+      "page_url": "/entities/bwncath.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/calan",
+      "label": "Calan",
+      "types": [
+        "Group Artist"
+      ],
+      "page_url": "/entities/calan.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/cardiff",
+      "label": "Caerdydd",
+      "types": [
+        "Place"
+      ],
+      "page_url": "/entities/cardiff.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/ceri-rhys-matthews",
+      "label": "Ceri Rhys Matthews",
+      "types": [
+        "Person Artist"
+      ],
+      "page_url": "/entities/ceri-rhys-matthews.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/datblygu",
+      "label": "Datblygu",
+      "types": [
+        "Group Artist"
+      ],
+      "page_url": "/entities/datblygu.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/dolgellau",
+      "label": "Dolgellau",
+      "types": [
+        "Place"
+      ],
+      "page_url": "/entities/dolgellau.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/fernhill",
+      "label": "Fernhill",
+      "types": [
+        "Group Artist"
+      ],
+      "page_url": "/entities/fernhill.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/gruff-rhys",
+      "label": "Gruff Rhys",
+      "types": [
+        "Person Artist"
+      ],
+      "page_url": "/entities/gruff-rhys.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/jonathan-shorland",
+      "label": "Jonathan Shorland",
+      "types": [
+        "Person Artist"
+      ],
+      "page_url": "/entities/jonathan-shorland.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/karl-jenkins",
+      "label": "Karl Jenkins",
+      "types": [
+        "Person Artist"
+      ],
+      "page_url": "/entities/karl-jenkins.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/rhodri-davies",
+      "label": "Rhodri Davies",
+      "types": [
+        "Person Artist"
+      ],
+      "page_url": "/entities/rhodri-davies.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/sain-records",
+      "label": "Sain Records",
+      "types": [
+        "Organisation"
+      ],
+      "page_url": "/entities/sain-records.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/sesiwn-fawr-dolgellau",
+      "label": "Sesiwn Fawr Dolgellau",
+      "types": [
+        "Event"
+      ],
+      "page_url": "/entities/sesiwn-fawr-dolgellau.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/trac-cymru",
+      "label": "Trac Cymru",
+      "types": [
+        "Organisation"
+      ],
+      "page_url": "/entities/trac-cymru.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/ty-cerdd",
+      "label": "Ty Cerdd",
+      "types": [
+        "Organisation"
+      ],
+      "page_url": "/entities/ty-cerdd.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/entity/ty-gwerin",
+      "label": "Ty Gwerin",
+      "types": [
+        "Venue"
+      ],
+      "page_url": "/entities/ty-gwerin.html",
+      "external": false
+    },
+    {
+      "id": "https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590",
+      "label": "Q3050590",
+      "types": [
+        "External Resource"
+      ],
+      "page_url": null,
+      "external": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "https://saingraff.org/entity/sesiwn-fawr-dolgellau",
+      "target": "https://saingraff.org/entity/dolgellau",
+      "label": "located In"
+    },
+    {
+      "source": "https://saingraff.org/entity/gruff-rhys",
+      "target": "https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590",
+      "label": "has External Resource"
+    },
+    {
+      "source": "https://saingraff.org/entity/ty-gwerin",
+      "target": "https://saingraff.org/entity/dolgellau",
+      "label": "located In"
+    },
+    {
+      "source": "https://saingraff.org/entity/ty-cerdd",
+      "target": "https://saingraff.org/entity/cardiff",
+      "label": "located In"
+    }
+  ]
+}

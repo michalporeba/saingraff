@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>SainGraff Review Site</h1>
+  <p>Static pages generated from the current SainGraff domain and process graphs.</p>
+  <div class="hero-actions">
+    <a class="button" href="/graph/">Open Graph Explorer</a>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Entity Types</h2>
+  <div class="count-grid">
+    {% for entry in counts %}
+    <a class="count-card" href="/types/{{ entry.slug }}.html">
+      <strong>{{ entry.count }}</strong>
+      <span>{{ entry.label }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Entity Pages</h2>
+  <ul class="entity-list">
+    {% for entity in recent_entities %}
+    <li>
+      <a href="/entities/{{ entity.slug }}.html">{{ entity.label }}</a>
+      <span class="meta">{{ entity.type_labels|join(", ") }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

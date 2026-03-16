@@ -90,6 +90,12 @@ Build the canonical graph from seed plus staging data:
 uv run python -m saingraff.cli graph build --all-staging
 ```
 
+Build the static review site from the graph files:
+
+```bash
+uv run python -m saingraff.cli site build
+```
+
 Useful controls for source acquisition include:
 
 - `--max-runtime-seconds`
@@ -110,6 +116,8 @@ uv run python -m saingraff.cli ingest wikidata raw --max-runtime-seconds 60 --ma
 The crawl command uses pass 0 for seed entities and later passes for newly discovered Wikidata QIDs. It writes per-pass raw manifests and `candidate-state.json` files under `data/raw/wikidata/crawls/`, and only promotes candidates into the next frontier when they carry music or Wales relevance signals.
 
 The staging command now stages both one-pass raw runs and crawl passes. For crawl passes it preserves candidate relevance and emits normalized source-specific Wikidata entities alongside process records. The graph build command then enriches seeded canonical entities conservatively from those staged records and writes `data/graph/saingraff.ttl` for the analysis-friendly `sg:` graph and `data/graph/saingraff-process.ttl` for `sgp:` and provenance data.
+
+The site build command generates a static review site under `site/` with a landing page, type index pages, entity detail pages, and a whole-graph browser over the current domain graph.
 
 ## Principles
 

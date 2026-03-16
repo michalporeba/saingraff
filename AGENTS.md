@@ -76,3 +76,4 @@ Use project documents in this order:
 - In the Wikidata crawl, only promote discovered candidates into frontier when they show music or Wales relevance; do not treat every linked QID as eligible.
 - Use `uv run python -m saingraff.cli stage wikidata` to normalize raw Wikidata runs into staging RDF.
 - Use `uv run python -m saingraff.cli graph build --all-staging` to assemble the current split graph outputs from seed and staged source data.
+- Use `uv run python -m saingraff.cli site build` to generate the static review site from the split graph outputs.

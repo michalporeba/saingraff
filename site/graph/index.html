@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Graph Explorer | SainGraff</title>
+    <link rel="stylesheet" href="/assets/style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">SainGraff</a>
+        <nav class="nav">
+          
+          <a href="/">Home</a>
+          
+          <a href="/graph/">Graph</a>
+          
+          <a href="/types/event.html">Event</a>
+          
+          <a href="/types/group-artist.html">Group Artist</a>
+          
+          <a href="/types/organisation.html">Organisation</a>
+          
+          <a href="/types/person-artist.html">Person Artist</a>
+          
+          <a href="/types/place.html">Place</a>
+          
+          <a href="/types/venue.html">Venue</a>
+          
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      
+<section class="panel">
+  <h1>Whole Graph Explorer</h1>
+  <p>Interactive browser-side view of the current domain graph.</p>
+  <div class="controls">
+    <label>
+      Search
+      <input id="search-box" type="search" placeholder="Search labels">
+    </label>
+    <label>
+      Type
+      <select id="type-filter">
+        <option value="">All</option>
+        
+        <option value="Event">Event</option>
+        
+        <option value="Group Artist">Group Artist</option>
+        
+        <option value="Organisation">Organisation</option>
+        
+        <option value="Person Artist">Person Artist</option>
+        
+        <option value="Place">Place</option>
+        
+        <option value="Venue">Venue</option>
+        
+      </select>
+    </label>
+    <label class="checkbox">
+      <input id="show-external" type="checkbox">
+      Show external resources
+    </label>
+  </div>
+  <div id="graph-shell" class="graph-shell">
+    <svg id="graph-canvas" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet"></svg>
+    <aside id="graph-sidebar" class="graph-sidebar">
+      <h2>Selection</h2>
+      <div id="selection-content" class="meta">Choose a node.</div>
+    </aside>
+  </div>
+</section>
+<script src="/assets/graph-view.js"></script>
+
+    </main>
+  </body>
+</html>

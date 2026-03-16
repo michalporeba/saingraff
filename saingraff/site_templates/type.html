@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>{{ type_entry.label }}</h1>
+  <p>{{ type_entry.entities|length }} entities</p>
+  <ul class="entity-list">
+    {% for entity in type_entry.entities %}
+    <li>
+      <a href="/entities/{{ entity.slug }}.html">{{ entity.label }}</a>
+      {% if entity.summary %}
+      <span class="meta">{{ entity.summary }}</span>
+      {% else %}
+      <span class="meta">{{ entity.uri }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

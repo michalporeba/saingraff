@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="panel entity-page">
+  <header class="entity-header">
+    <div>
+      <h1>{{ entity.label }}</h1>
+      <p class="meta">{{ entity.type_labels|join(", ") }}</p>
+      <p class="uri">{{ entity.uri }}</p>
+    </div>
+  </header>
+
+  {% if entity.summary %}
+  <section class="section">
+    <h2>Summary</h2>
+    <p>{{ entity.summary }}</p>
+  </section>
+  {% endif %}
+
+  <section class="section">
+    <h2>Domain RDF</h2>
+    <table class="statement-table">
+      <thead>
+        <tr><th>Predicate</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        {% for row in entity.statements %}
+        <tr>
+          <td title="{{ row.predicate_uri }}">{{ row.predicate_label }}</td>
+          <td>
+            {% if row.value.href %}
+            <a href="{{ row.value.href }}">{{ row.value.text }}</a>
+            {% else %}
+            {{ row.value.text }}
+            {% endif %}
+            {% if row.value.suffix %}
+            <span class="meta">{{ row.value.suffix }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <details class="panel">
+    <summary>Provenance / Process</summary>
+    {% if entity.process_statements %}
+    <table class="statement-table">
+      <thead>
+        <tr><th>Subject</th><th>Predicate</th><th>Object</th></tr>
+      </thead>
+      <tbody>
+        {% for row in entity.process_statements %}
+        <tr>
+          <td>
+            {% if row.subject.href %}
+            <a href="{{ row.subject.href }}">{{ row.subject.text }}</a>
+            {% else %}
+            {{ row.subject.text }}
+            {% endif %}
+          </td>
+          <td title="{{ row.predicate_uri }}">{{ row.predicate_label }}</td>
+          <td>
+            {% if row.object.href %}
+            <a href="{{ row.object.href }}">{{ row.object.text }}</a>
+            {% else %}
+            {{ row.object.text }}
+            {% endif %}
+            {% if row.object.suffix %}
+            <span class="meta">{{ row.object.suffix }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="meta">No related process statements.</p>
+    {% endif %}
+  </details>
+</article>
+{% endblock %}

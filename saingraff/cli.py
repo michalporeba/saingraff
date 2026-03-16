@@ -4,6 +4,7 @@ import argparse
 
 from saingraff.graph_build import GraphBuildOptions, run_graph_build
 from saingraff.ingest_wikidata_raw import CrawlOptions, IngestOptions, run_crawl, run_ingestion
+from saingraff.site_build import SiteBuildOptions, run_site_build
 from saingraff.stage_wikidata import StageOptions, run_stage
 from saingraff.validate import run_validation
 
@@ -58,6 +59,12 @@ def build_parser() -> argparse.ArgumentParser:
     graph_build_parser.add_argument("--all-staging", action="store_true", help="Use all available staging files.")
     graph_build_parser.set_defaults(func=run_graph_build_command)
 
+    site_parser = subparsers.add_parser("site", help="Run static site generation commands.")
+    site_subparsers = site_parser.add_subparsers(dest="site_command", required=True)
+
+    site_build_parser = site_subparsers.add_parser("build", help="Build the static review site from the current graph files.")
+    site_build_parser.set_defaults(func=run_site_build_command)
+
     return parser
 
 
@@ -100,6 +107,12 @@ def run_wikidata_crawl(args: argparse.Namespace) -> int:
 def run_graph_build_command(args: argparse.Namespace) -> int:
     options = GraphBuildOptions(all_staging=args.all_staging)
     return run_graph_build(options)
+
+
+def run_site_build_command(args: argparse.Namespace) -> int:
+    _ = args
+    options = SiteBuildOptions()
+    return run_site_build(options)
 
 
 def main(argv: list[str] | None = None) -> int:

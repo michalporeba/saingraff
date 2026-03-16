@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Validation and ingestion tooling for the SainGraff RDF knowledge graph."
 requires-python = ">=3.12"
 dependencies = [
+    "Jinja2>=3.1.0,<4",
     "rdflib>=7.1.0,<8",
 ]
 
