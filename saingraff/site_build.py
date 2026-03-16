@@ -376,6 +376,8 @@ def run_site_build(options: SiteBuildOptions) -> int:
             title="Graph Explorer",
             navigation=navigation,
             type_filters=[entry["label"] for entry in type_indexes],
+            body_class="graph-mode",
+            main_class="graph-main",
         ),
     )
 

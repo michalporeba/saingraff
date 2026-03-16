@@ -165,16 +165,6 @@
   ],
   "edges": [
     {
-      "source": "https://saingraff.org/entity/sesiwn-fawr-dolgellau",
-      "target": "https://saingraff.org/entity/dolgellau",
-      "label": "located In"
-    },
-    {
-      "source": "https://saingraff.org/entity/gruff-rhys",
-      "target": "https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590",
-      "label": "has External Resource"
-    },
-    {
       "source": "https://saingraff.org/entity/ty-gwerin",
       "target": "https://saingraff.org/entity/dolgellau",
       "label": "located In"
@@ -183,6 +173,16 @@
       "source": "https://saingraff.org/entity/ty-cerdd",
       "target": "https://saingraff.org/entity/cardiff",
       "label": "located In"
+    },
+    {
+      "source": "https://saingraff.org/entity/sesiwn-fawr-dolgellau",
+      "target": "https://saingraff.org/entity/dolgellau",
+      "label": "located In"
+    },
+    {
+      "source": "https://saingraff.org/entity/gruff-rhys",
+      "target": "https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590",
+      "label": "has External Resource"
     }
   ]
 }
