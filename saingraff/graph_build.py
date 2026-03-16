@@ -6,7 +6,7 @@ from pathlib import Path
 from rdflib import Graph, Literal, RDF, RDFS, URIRef
 from rdflib.namespace import PROV
 
-from saingraff.common import ROOT, SEED_PATH, SG, SGP
+from saingraff.common import PROMOTIONS_PATH, ROOT, SEED_PATH, SG, SGP
 
 
 STAGING_WIKIDATA_DIR = ROOT / "data" / "staging" / "wikidata"
@@ -31,6 +31,13 @@ def _staging_files(options: GraphBuildOptions) -> list[Path]:
 def _seed_graph() -> Graph:
     graph = Graph()
     graph.parse(SEED_PATH, format="turtle")
+    return graph
+
+
+def _promotions_graph() -> Graph:
+    graph = Graph()
+    if PROMOTIONS_PATH.exists():
+        graph.parse(PROMOTIONS_PATH, format="turtle")
     return graph
 
 
@@ -64,6 +71,17 @@ def _copy_first_literal_if_missing(target_graph: Graph, subject: URIRef, predica
         target_graph.add((subject, predicate, values[0]))
 
 
+def _copy_external_resources(target_graph: Graph, source_graph: Graph, source_subject: URIRef, target_subject: URIRef | None = None) -> None:
+    actual_target = target_subject or source_subject
+    for resource in source_graph.objects(source_subject, SG.hasExternalResource):
+        if not isinstance(resource, URIRef):
+            continue
+        target_graph.add((actual_target, SG.hasExternalResource, resource))
+        for triple in source_graph.triples((resource, None, None)):
+            if str(triple[1]).startswith(str(SG)) or triple[1] in {RDF.type, RDFS.label, RDFS.comment}:
+                target_graph.add(triple)
+
+
 def _merge_seed_enrichment(domain_graph: Graph, process_graph: Graph, staging_graph: Graph) -> None:
     matches = _wikidata_seed_matches(staging_graph)
     for seed_uri, candidate_uris in matches.items():
@@ -92,36 +110,69 @@ def _merge_seed_enrichment(domain_graph: Graph, process_graph: Graph, staging_gr
 
         if source_entity is not None:
             labels = [obj for obj in staging_graph.objects(source_entity, RDFS.label) if isinstance(obj, Literal)]
-            resources = [obj for obj in staging_graph.objects(source_entity, SG.hasExternalResource) if isinstance(obj, URIRef)]
             types = [obj for obj in staging_graph.objects(source_entity, RDF.type) if isinstance(obj, URIRef) and str(obj).startswith(str(SG))]
             comments = [obj for obj in staging_graph.objects(source_entity, RDFS.comment) if isinstance(obj, Literal)]
             _copy_first_literal_if_missing(domain_graph, seed_uri, RDFS.comment, comments)
-            for resource in resources:
-                domain_graph.add((seed_uri, SG.hasExternalResource, resource))
-                for triple in staging_graph.triples((resource, None, None)):
-                    if str(triple[1]).startswith(str(SG)) or triple[1] in {RDF.type, RDFS.label, RDFS.comment}:
-                        domain_graph.add(triple)
+            _copy_external_resources(domain_graph, staging_graph, source_entity, seed_uri)
             current_types = {obj for obj in domain_graph.objects(seed_uri, RDF.type)}
             if len(current_types) == 1 and next(iter(current_types)) == SG.Artist:
                 for type_uri in types:
                     domain_graph.add((seed_uri, RDF.type, type_uri))
-            for triple in staging_graph.triples((source_entity, SG.hasExternalResource, None)):
-                domain_graph.add((seed_uri, triple[1], triple[2]))
             process_graph.add((seed_uri, PROV.wasDerivedFrom, source_entity))
             if not any(True for _ in domain_graph.objects(seed_uri, RDFS.label)):
                 for label in labels[:1]:
                     domain_graph.add((seed_uri, RDFS.label, label))
 
 
+def _merge_accepted_promotions(domain_graph: Graph, process_graph: Graph, staging_graph: Graph, promotions_graph: Graph) -> None:
+    for decision_uri in promotions_graph.subjects(RDF.type, SGP.CurationDecision):
+        status = next((str(obj) for obj in promotions_graph.objects(decision_uri, SGP.decisionStatus) if isinstance(obj, Literal)), None)
+        if status != "accepted":
+            continue
+        canonical_entity = next((obj for obj in promotions_graph.objects(decision_uri, SGP.canonicalEntity) if isinstance(obj, URIRef)), None)
+        candidate_uri = next((obj for obj in promotions_graph.objects(decision_uri, SGP.reviewedCandidate) if isinstance(obj, URIRef)), None)
+        if canonical_entity is None:
+            continue
+        for triple in promotions_graph.triples((canonical_entity, None, None)):
+            domain_graph.add(triple)
+        _copy_external_resources(domain_graph, promotions_graph, canonical_entity)
+        if candidate_uri is not None:
+            source_entity = _canonical_source_entity(staging_graph, candidate_uri)
+            process_graph.add((canonical_entity, PROV.wasDerivedFrom, candidate_uri))
+            if source_entity is not None:
+                process_graph.add((canonical_entity, PROV.wasDerivedFrom, source_entity))
+
+
 def _add_process_context(process_graph: Graph, staging_graph: Graph) -> None:
     for subject, predicate, obj in staging_graph:
         predicate_str = str(predicate)
-        if predicate_str.startswith(str(SGP)) or predicate_str.startswith(str(PROV)):
+        obj_str = str(obj) if isinstance(obj, URIRef) else ""
+        if (
+            predicate_str.startswith(str(SGP))
+            or predicate_str.startswith(str(PROV))
+            or obj_str.startswith(str(SGP))
+            or obj_str.startswith(str(PROV))
+        ):
             process_graph.add((subject, predicate, obj))
             continue
         if isinstance(obj, URIRef) and str(obj).startswith("https://saingraff.org/staging/wikidata/run/"):
             if predicate not in {RDF.type, RDFS.label, RDFS.comment, SG.hasExternalResource, SG.targetUrl, SG.wikidataId}:
                 process_graph.add((subject, predicate, obj))
+
+
+def _add_promotion_process_context(process_graph: Graph, promotions_graph: Graph) -> None:
+    for subject, predicate, obj in promotions_graph:
+        subject_str = str(subject) if isinstance(subject, URIRef) else ""
+        predicate_str = str(predicate)
+        obj_str = str(obj) if isinstance(obj, URIRef) else ""
+        if (
+            subject_str.startswith("https://saingraff.org/curation/")
+            or predicate_str.startswith(str(SGP))
+            or predicate_str.startswith(str(PROV))
+            or obj_str.startswith(str(SGP))
+            or obj_str.startswith(str(PROV))
+        ):
+            process_graph.add((subject, predicate, obj))
 
 
 def _strip_process_triples(domain_graph: Graph, process_graph: Graph) -> None:
@@ -147,12 +198,15 @@ def run_graph_build(options: GraphBuildOptions) -> int:
         return 1
 
     domain_graph = _seed_graph()
+    promotions_graph = _promotions_graph()
     process_graph = Graph()
     _bind_graph(domain_graph)
     _bind_graph(process_graph)
     staging_graph = _staging_graph(files)
     _merge_seed_enrichment(domain_graph, process_graph, staging_graph)
+    _merge_accepted_promotions(domain_graph, process_graph, staging_graph, promotions_graph)
     _add_process_context(process_graph, staging_graph)
+    _add_promotion_process_context(process_graph, promotions_graph)
     _strip_process_triples(domain_graph, process_graph)
 
     DOMAIN_GRAPH_PATH.parent.mkdir(parents=True, exist_ok=True)

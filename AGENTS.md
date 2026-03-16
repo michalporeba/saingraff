@@ -51,6 +51,7 @@ Use project documents in this order:
 ## Data layers
 
 - Put curated starting-point facts in `data/seed/seed.ttl`.
+- Store human review decisions for staged candidates in `data/curation/promotions.ttl`.
 - Treat `data/raw/<source>/` as append-only local source capture storage.
 - Store direct fetched/search output in `data/raw/<source>/`, such as query results or fetched page content.
 - Store raw-derived crawl state such as frontier and candidate classification alongside source run artifacts, for example per-pass `candidate-state.json`.
@@ -74,6 +75,12 @@ Use project documents in this order:
 - Use `uv run python -m saingraff.cli ingest wikidata raw` for raw-only Wikidata acquisition.
 - Use `uv run python -m saingraff.cli ingest wikidata crawl` for iterative raw crawling from seeds and previously discovered frontier nodes.
 - In the Wikidata crawl, only promote discovered candidates into frontier when they show music or Wales relevance; do not treat every linked QID as eligible.
+- During Wikidata crawl, enrich newly discovered candidate QIDs with their own entity payloads so labels and descriptions are available later without live review-time queries.
 - Use `uv run python -m saingraff.cli stage wikidata` to normalize raw Wikidata runs into staging RDF.
+- Use `uv run python -m saingraff.cli review candidates` for the interactive terminal review flow over staged promotion candidates.
+- Use `uv run python -m saingraff.cli review candidates list` to see staged promotion candidates non-interactively.
+- Use `uv run python -m saingraff.cli review candidates show --candidate <qid-or-uri>` to inspect one staged candidate before deciding.
+- Record accept/reject/defer decisions through the `review candidates` CLI commands so `data/curation/promotions.ttl` stays as the source of truth for promotions.
 - Use `uv run python -m saingraff.cli graph build --all-staging` to assemble the current split graph outputs from seed and staged source data.
+- Do not auto-promote undecided candidates into the canonical graph; only accepted reviewed candidates should create new canonical entities.
 - Use `uv run python -m saingraff.cli site build` to generate the static review site from the split graph outputs.

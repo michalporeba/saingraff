@@ -21,6 +21,7 @@ RAW_WIKIDATA_CRAWLS_DIR = RAW_WIKIDATA_DIR / "crawls"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = "SainGraff/0.1 (+https://saingraff.org; local ingestion tooling)"
 WIKIDATA_ITEM_PREFIX = "http://www.wikidata.org/entity/"
+WIKIDATA_BATCH_LIMIT = 50
 
 MUSIC_DESCRIPTION_TERMS = {
     "musician",
@@ -435,6 +436,20 @@ def lookup_by_id(wikidata_id: str, options: IngestOptions) -> tuple[dict[str, An
     )
 
 
+def lookup_by_ids(wikidata_ids: list[str], options: IngestOptions) -> tuple[dict[str, Any], float | None]:
+    ids = [wikidata_id for wikidata_id in wikidata_ids if wikidata_id]
+    return request_json(
+        WIKIDATA_API,
+        {
+            "action": "wbgetentities",
+            "format": "json",
+            "ids": "|".join(ids),
+            "props": "labels|descriptions|aliases|sitelinks|claims",
+        },
+        options,
+    )
+
+
 def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -811,6 +826,103 @@ def discover_claim_link_candidates(
     return candidates
 
 
+def _apply_entity_payload_to_candidate(record: CandidateRecord, entity_payload: dict[str, Any]) -> None:
+    resolved_label = _candidate_label_from_entity(entity_payload)
+    resolved_description = _candidate_description_from_entity(entity_payload)
+    record.label = record.label or resolved_label
+    record.description = record.description or resolved_description
+
+    music_relevance, wales_relevance, combined_relevance, frontier_eligible, eligibility_reason = _classify_entity_payload(
+        entity_payload,
+        record.qid,
+    )
+    if record.music_relevance != "yes" and music_relevance == "yes":
+        record.music_relevance = "yes"
+    if record.wales_relevance != "yes" and wales_relevance == "yes":
+        record.wales_relevance = "yes"
+    record.combined_relevance = _classify_combined_relevance(record.music_relevance, record.wales_relevance)
+    if not record.frontier_eligible and frontier_eligible:
+        record.frontier_eligible = True
+        record.eligibility_reason = eligibility_reason
+        record.frontier_key = record.frontier_key or f"wikidata:{record.qid}"
+
+
+def _chunked(items: list[str], size: int) -> list[list[str]]:
+    return [items[index : index + size] for index in range(0, len(items), size)]
+
+
+def enrich_candidate_records(
+    candidate_records: list[CandidateRecord],
+    *,
+    options: CrawlOptions,
+    responses_dir: Path,
+    manifest: dict[str, Any],
+    errors: list[str],
+) -> None:
+    merged = merge_candidate_records(candidate_records)
+    pending_qids = sorted(
+        {
+            record.qid
+            for record in merged
+            if (record.label is None or record.description is None)
+        }
+    )
+    if not pending_qids:
+        return
+
+    ingest_options = IngestOptions(
+        max_runtime_seconds=None,
+        max_seeds=None,
+        sleep_min_seconds=options.sleep_min_seconds,
+        sleep_max_seconds=options.sleep_max_seconds,
+        request_timeout_seconds=options.request_timeout_seconds,
+        reprocess=options.reprocess,
+        only_seed=options.only_seed,
+    )
+    by_qid = {record.qid: record for record in merged}
+    for batch_index, batch_qids in enumerate(_chunked(pending_qids, WIKIDATA_BATCH_LIMIT), start=1):
+        request_started = time.monotonic()
+        filename = f"enrichment-{batch_index:03d}.json"
+        try:
+            payload, _ = lookup_by_ids(batch_qids, ingest_options)
+            elapsed = round(time.monotonic() - request_started, 3)
+            write_json(responses_dir / filename, payload)
+            manifest["entries"].append(
+                {
+                    "status": "processed",
+                    "filename": f"responses/{filename}",
+                    "outcome": outcome_type(payload),
+                    "request_elapsed_seconds": elapsed,
+                    "search_type": "candidate-enrichment",
+                    "search_value": "|".join(batch_qids),
+                    "enriched_qids": batch_qids,
+                }
+            )
+            entities = payload.get("entities", {})
+            if isinstance(entities, dict):
+                for qid, entity in entities.items():
+                    record = by_qid.get(qid)
+                    if record is None or not isinstance(entity, dict):
+                        continue
+                    _apply_entity_payload_to_candidate(record, entity)
+        except RequestFailure as exc:
+            elapsed = round(time.monotonic() - request_started, 3)
+            entry = {
+                "status": "error",
+                "request_elapsed_seconds": elapsed,
+                "error": str(exc.cause),
+                "search_type": "candidate-enrichment",
+                "search_value": "|".join(batch_qids),
+                "enriched_qids": batch_qids,
+            }
+            if exc.retry_after_seconds is not None:
+                entry["retry_after_seconds"] = exc.retry_after_seconds
+                time.sleep(exc.retry_after_seconds)
+            manifest["entries"].append(entry)
+            errors.append(f"candidate-enrichment:{'|'.join(batch_qids)}: {exc.cause}")
+        sleep_between_requests(ingest_options)
+
+
 def classify_entity_frontier_node(node: CrawlNode, payload: dict[str, Any]) -> CandidateRecord | None:
     entities = payload.get("entities", {})
     if not isinstance(entities, dict) or not node.wikidata_id:
@@ -1160,6 +1272,13 @@ def run_crawl(options: CrawlOptions) -> int:
                 processed_statuses[frontier_key] = "processed"
 
             manifest["completed_at"] = datetime.now(UTC).isoformat()
+            enrich_candidate_records(
+                candidate_records,
+                options=options,
+                responses_dir=responses_dir,
+                manifest=manifest,
+                errors=errors,
+            )
             manifest["summary"] = {
                 "seed_entities_seen": len(seeds),
                 "seed_entities_attempted": processed_count,
@@ -1258,6 +1377,13 @@ def run_crawl(options: CrawlOptions) -> int:
             processed_statuses[node.key] = "processed"
 
         manifest["completed_at"] = datetime.now(UTC).isoformat()
+        enrich_candidate_records(
+            candidate_records,
+            options=options,
+            responses_dir=responses_dir,
+            manifest=manifest,
+            errors=errors,
+        )
         manifest["summary"] = {
             "frontier_nodes_seen": len(frontier_input),
             "frontier_nodes_attempted": processed_count,

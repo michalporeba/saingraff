@@ -1,0 +1,87 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sg: <https://saingraff.org/ontology#> .
+@prefix sgp: <https://saingraff.org/process#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://saingraff.org/curation/decision/wikidata-q1075004> a sgp:CurationDecision ;
+    sgp:decidedAt "2026-03-16T22:03:13.386717+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "rejected" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/candidate/Q1075004> .
+
+<https://saingraff.org/curation/decision/wikidata-q11366> a sgp:CurationDecision ;
+    sgp:decidedAt "2026-03-16T21:04:49.825223+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "deferred" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-01/candidate/Q11366> .
+
+<https://saingraff.org/curation/decision/wikidata-q131964> a sgp:CurationDecision ;
+    sgp:decidedAt "2026-03-16T22:02:58.526917+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "rejected" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/candidate/Q131964> .
+
+<https://saingraff.org/curation/decision/wikidata-q20578804> a sgp:CurationDecision ;
+    sgp:decidedAt "2026-03-16T22:01:48.671442+00:00"^^xsd:dateTime ;
+    sgp:decisionNote "it's a maybe" ;
+    sgp:decisionStatus "deferred" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/candidate/Q20578804> .
+
+<https://saingraff.org/curation/decision/wikidata-q357077> a sgp:CurationDecision ;
+    sgp:canonicalEntity <https://saingraff.org/entity/adiemus> ;
+    sgp:canonicalType sg:GroupArtist ;
+    sgp:decidedAt "2026-03-16T22:00:43.240373+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "accepted" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/candidate/Q357077> .
+
+<https://saingraff.org/curation/decision/wikidata-q4649381> a sgp:CurationDecision ;
+    sgp:decidedAt "2026-03-16T22:00:13.495237+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "rejected" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/candidate/Q4649381> .
+
+<https://saingraff.org/curation/decision/wikidata-q623535> a sgp:CurationDecision ;
+    sgp:canonicalEntity <https://saingraff.org/entity/ar-log> ;
+    sgp:canonicalType sg:GroupArtist ;
+    sgp:decidedAt "2026-03-16T22:01:07.329158+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "accepted" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/candidate/Q623535> .
+
+<https://saingraff.org/curation/decision/wikidata-q65295098> a sgp:CurationDecision ;
+    sgp:canonicalEntity <https://saingraff.org/entity/bwncath> ;
+    sgp:canonicalType sg:GroupArtist ;
+    sgp:decidedAt "2026-03-16T22:03:29.883840+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "accepted" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/candidate/Q65295098> .
+
+<https://saingraff.org/curation/decision/wikidata-q77177836> a sgp:CurationDecision ;
+    sgp:decidedAt "2026-03-16T22:02:01.602796+00:00"^^xsd:dateTime ;
+    sgp:decisionStatus "deferred" ;
+    sgp:reviewedCandidate <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/candidate/Q77177836> .
+
+<https://saingraff.org/curation/promotions> rdfs:label "SainGraff candidate promotion decisions" ;
+    rdfs:comment "Repository-tracked curation decisions for accepting, rejecting, or deferring staged candidates." .
+
+<https://saingraff.org/entity/adiemus> a sg:GroupArtist ;
+    rdfs:label "Adiemus" ;
+    rdfs:comment "UK musical group; Karl Jenkins side project" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/resource/Q357077> ;
+    sg:wikidataId "Q357077" .
+
+<https://saingraff.org/entity/ar-log> a sg:GroupArtist ;
+    rdfs:label "Ar Log" ;
+    rdfs:comment "Welsh-language band" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/resource/Q623535> ;
+    sg:wikidataId "Q623535" .
+
+<https://saingraff.org/entity/bwncath> a sg:GroupArtist ;
+    rdfs:label "Bwncath" ;
+    rdfs:comment "Welsh folk group" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/resource/Q65295098> ;
+    sg:wikidataId "Q65295098" .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/resource/Q357077> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q357077"^^xsd:anyURI .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/resource/Q623535> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q623535"^^xsd:anyURI .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-01/resource/Q65295098> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q65295098"^^xsd:anyURI .
+

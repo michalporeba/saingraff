@@ -6,7 +6,7 @@ import sys
 from rdflib import Graph, Literal, RDF, RDFS, OWL, URIRef
 from rdflib.namespace import XSD
 
-from saingraff.common import ONTOLOGY_PATH, PROCESS_ONTOLOGY_PATH, SEED_PATH, SG, SGP
+from saingraff.common import ONTOLOGY_PATH, PROCESS_ONTOLOGY_PATH, PROMOTIONS_PATH, SEED_PATH, SG, SGP
 
 
 CANONICAL_SEED_TYPES = {
@@ -153,16 +153,30 @@ def validate_seed_against_ontology(ontology: Graph, seed: Graph) -> list[str]:
     return sorted(set(errors))
 
 
+def validate_terms_against_ontology(ontology: Graph, graph: Graph, label: str) -> list[str]:
+    errors: list[str] = []
+    terms = ontology_terms(ontology)
+    for _, predicate, obj in graph:
+        for term in (predicate, obj):
+            if isinstance(term, URIRef) and (
+                str(term).startswith(str(SG)) or str(term).startswith(str(SGP))
+            ) and term not in terms:
+                errors.append(f"Undefined ontology term used in {label}: {term}")
+    return sorted(set(errors))
+
+
 def run_validation() -> int:
     try:
         ontology = parse_graph(ONTOLOGY_PATH)
         ontology.parse(PROCESS_ONTOLOGY_PATH, format="turtle")
         seed = parse_graph(SEED_PATH)
+        promotions = parse_graph(PROMOTIONS_PATH) if PROMOTIONS_PATH.exists() else Graph()
     except Exception as exc:  # noqa: BLE001
         print(f"Validation failed during RDF parsing: {exc}", file=sys.stderr)
         return 1
 
     errors = validate_seed_against_ontology(ontology, seed)
+    errors.extend(validate_terms_against_ontology(ontology, promotions, "promotions"))
     if errors:
         print("Validation failed:", file=sys.stderr)
         for error in errors:
@@ -173,6 +187,10 @@ def run_validation() -> int:
     print(f"- Parsed ontology: {ONTOLOGY_PATH.name}")
     print(f"- Parsed process ontology: {PROCESS_ONTOLOGY_PATH.name}")
     print(f"- Parsed seed: {SEED_PATH.relative_to(SEED_PATH.parents[2])}")
+    if PROMOTIONS_PATH.exists():
+        print(f"- Parsed promotions: {PROMOTIONS_PATH.relative_to(PROMOTIONS_PATH.parents[2])}")
     print(f"- Ontology triples: {len(ontology)}")
     print(f"- Seed triples: {len(seed)}")
+    if PROMOTIONS_PATH.exists():
+        print(f"- Promotions triples: {len(promotions)}")
     return 0

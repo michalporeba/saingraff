@@ -12,7 +12,10 @@
     rdfs:label "Calan" .
 
 <https://saingraff.org/entity/ceri-rhys-matthews> a sg:PersonArtist ;
-    rdfs:label "Ceri Rhys Matthews" .
+    rdfs:label "Ceri Rhys Matthews" ;
+    rdfs:comment "Welsh musician and record producer" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q5064238> ;
+    sg:wikidataId "Q5064238" .
 
 <https://saingraff.org/entity/datblygu> a sg:GroupArtist ;
     rdfs:label "Datblygu" .
@@ -23,11 +26,14 @@
 <https://saingraff.org/entity/gruff-rhys> a sg:PersonArtist ;
     rdfs:label "Gruff Rhys" ;
     rdfs:comment "Welsh musician and filmmaker" ;
-    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590> ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q3050590> ;
     sg:wikidataId "Q3050590" .
 
 <https://saingraff.org/entity/jonathan-shorland> a sg:PersonArtist ;
-    rdfs:label "Jonathan Shorland" .
+    rdfs:label "Jonathan Shorland" ;
+    rdfs:comment "British flutist, oboist and bagpipe player" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q136444723> ;
+    sg:wikidataId "Q136444723" .
 
 <https://saingraff.org/entity/karl-jenkins> a sg:PersonArtist ;
     rdfs:label "Karl Jenkins" .
@@ -36,11 +42,17 @@
     rdfs:label "Rhodri Davies" .
 
 <https://saingraff.org/entity/sain-records> a sg:Organisation ;
-    rdfs:label "Sain Records" .
+    rdfs:label "Sain Records" ;
+    rdfs:comment "Welsh record label" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q3396886> ;
+    sg:wikidataId "Q3396886" .
 
 <https://saingraff.org/entity/sesiwn-fawr-dolgellau> a sg:Event ;
     rdfs:label "Sesiwn Fawr Dolgellau" ;
-    sg:locatedIn <https://saingraff.org/entity/dolgellau> .
+    rdfs:comment "Welsh music festival" ;
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q7456064> ;
+    sg:locatedIn <https://saingraff.org/entity/dolgellau> ;
+    sg:wikidataId "Q7456064" .
 
 <https://saingraff.org/entity/trac-cymru> a sg:Organisation ;
     rdfs:label "Trac Cymru" .
@@ -52,14 +64,31 @@
 
 <https://saingraff.org/entity/ty-gwerin> a sg:Venue ;
     rdfs:label "Ty Gwerin"@cy ;
-    sg:locatedIn <https://saingraff.org/entity/dolgellau> .
+    sg:hasExternalResource <https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q25557763> ;
+    sg:locatedIn <https://saingraff.org/entity/dolgellau> ;
+    sg:wikidataId "Q25557763" .
 
 <https://saingraff.org/entity/cardiff> a sg:Place ;
     rdfs:label "Caerdydd"@cy,
         "Cardiff"@en .
 
-<https://saingraff.org/staging/wikidata/run/20260316T182109Z-pass-00/resource/Q3050590> a sg:ExternalResource ;
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q136444723> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q136444723"^^xsd:anyURI .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q25557763> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q25557763"^^xsd:anyURI .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q3050590> a sg:ExternalResource ;
     sg:targetUrl "https://www.wikidata.org/wiki/Q3050590"^^xsd:anyURI .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q3396886> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q3396886"^^xsd:anyURI .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q5064238> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q5064238"^^xsd:anyURI .
+
+<https://saingraff.org/staging/wikidata/run/20260316T213047Z-pass-00/resource/Q7456064> a sg:ExternalResource ;
+    sg:targetUrl "https://www.wikidata.org/wiki/Q7456064"^^xsd:anyURI .
 
 <https://saingraff.org/entity/dolgellau> a sg:Place ;
     rdfs:label "Dolgellau" .

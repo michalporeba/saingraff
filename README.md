@@ -54,6 +54,8 @@ Work on new features is organized through AICA. `PLANS.md` will contain the orde
 
 The data flow is layered. Curated starting-point facts belong in `data/seed/seed.ttl`, source-specific captures and normalized source outputs are retained separately, and the curated project graph is split into `data/graph/saingraff.ttl` for domain entities and `data/graph/saingraff-process.ttl` for process and provenance material.
 
+Human review decisions about discovered candidates live in `data/curation/promotions.ttl`. This file is the curated bridge between staged discoveries and newly promoted canonical entities.
+
 `data/raw/` is a local replay/cache layer for fetched search results and source responses. It is kept outside version control so data processing can be repeated without unnecessary network access or pressure on remote sources.
 
 ## CLI
@@ -90,6 +92,30 @@ Build the canonical graph from seed plus staging data:
 uv run python -m saingraff.cli graph build --all-staging
 ```
 
+Start the interactive staged-candidate review UI:
+
+```bash
+uv run python -m saingraff.cli review candidates
+```
+
+List staged candidates that still need review non-interactively:
+
+```bash
+uv run python -m saingraff.cli review candidates list
+```
+
+Inspect one candidate in detail:
+
+```bash
+uv run python -m saingraff.cli review candidates show --candidate Q145
+```
+
+Accept a candidate into the canonical graph:
+
+```bash
+uv run python -m saingraff.cli review candidates accept --candidate Q145 --slug united-kingdom --type Place --label "United Kingdom"
+```
+
 Build the static review site from the graph files:
 
 ```bash
@@ -113,9 +139,13 @@ Example:
 uv run python -m saingraff.cli ingest wikidata raw --max-runtime-seconds 60 --max-seeds 5
 ```
 
-The crawl command uses pass 0 for seed entities and later passes for newly discovered Wikidata QIDs. It writes per-pass raw manifests and `candidate-state.json` files under `data/raw/wikidata/crawls/`, and only promotes candidates into the next frontier when they carry music or Wales relevance signals.
+The crawl command uses pass 0 for seed entities and later passes for newly discovered Wikidata QIDs. It writes per-pass raw manifests and `candidate-state.json` files under `data/raw/wikidata/crawls/`, enriches newly discovered candidate QIDs with their own Wikidata entity payloads so labels and descriptions are retained in raw data, and only promotes candidates into the next frontier when they carry music or Wales relevance signals.
 
-The staging command now stages both one-pass raw runs and crawl passes. For crawl passes it preserves candidate relevance and emits normalized source-specific Wikidata entities alongside process records. The graph build command then enriches seeded canonical entities conservatively from those staged records and writes `data/graph/saingraff.ttl` for the analysis-friendly `sg:` graph and `data/graph/saingraff-process.ttl` for `sgp:` and provenance data.
+The staging command now stages both one-pass raw runs and crawl passes. For crawl passes it preserves candidate relevance and emits normalized source-specific Wikidata entities alongside process records.
+
+The review commands expose frontier-eligible staged candidates that are not already covered by seeded matches. The default `review candidates` command starts an interactive terminal review loop that shows queue statistics, asks whether to begin reviewing, and then walks candidates one by one with `accept`, `reject`, `defer`, or `abort` actions. Review is intended to work from local staged data only, without live source queries. Review decisions are stored in `data/curation/promotions.ttl` as accepted, rejected, or deferred curation records.
+
+The graph build command enriches seeded canonical entities conservatively from staged records and also materializes accepted reviewed candidates as new canonical entities. It writes `data/graph/saingraff.ttl` for the analysis-friendly `sg:` graph and `data/graph/saingraff-process.ttl` for `sgp:` and provenance data.
 
 The site build command generates a static review site under `site/` with a landing page, type index pages, entity detail pages, and a whole-graph browser over the current domain graph.
 

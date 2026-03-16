@@ -3,3 +3,4 @@ WIP.md
 __pycache__/
 data/raw/
 data/staging/
+site/

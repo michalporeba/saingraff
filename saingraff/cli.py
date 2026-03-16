@@ -4,6 +4,14 @@ import argparse
 
 from saingraff.graph_build import GraphBuildOptions, run_graph_build
 from saingraff.ingest_wikidata_raw import CrawlOptions, IngestOptions, run_crawl, run_ingestion
+from saingraff.review_candidates import (
+    accept_candidate,
+    defer_candidate,
+    review_candidates_interactive,
+    list_candidates,
+    reject_candidate,
+    show_candidate,
+)
 from saingraff.site_build import SiteBuildOptions, run_site_build
 from saingraff.stage_wikidata import StageOptions, run_stage
 from saingraff.validate import run_validation
@@ -59,6 +67,40 @@ def build_parser() -> argparse.ArgumentParser:
     graph_build_parser.add_argument("--all-staging", action="store_true", help="Use all available staging files.")
     graph_build_parser.set_defaults(func=run_graph_build_command)
 
+    review_parser = subparsers.add_parser("review", help="Review and curate discovered candidates.")
+    review_subparsers = review_parser.add_subparsers(dest="review_command", required=True)
+
+    review_candidates_parser = review_subparsers.add_parser("candidates", help="Candidate review commands.")
+    review_candidates_parser.set_defaults(func=run_review_candidates_interactive)
+    review_candidates_subparsers = review_candidates_parser.add_subparsers(dest="review_candidates_command", required=False)
+
+    review_list_parser = review_candidates_subparsers.add_parser("list", help="List reviewable candidates.")
+    review_list_parser.add_argument("--include-deferred", action="store_true", help="Include deferred candidates in the output.")
+    review_list_parser.add_argument("--include-decided", action="store_true", help="Include accepted and rejected candidates in the output.")
+    review_list_parser.set_defaults(func=run_review_candidates_list)
+
+    review_show_parser = review_candidates_subparsers.add_parser("show", help="Show details for one staged candidate.")
+    review_show_parser.add_argument("--candidate", required=True, help="Candidate URI or Wikidata QID.")
+    review_show_parser.set_defaults(func=run_review_candidates_show)
+
+    review_accept_parser = review_candidates_subparsers.add_parser("accept", help="Accept a staged candidate into the canonical graph.")
+    review_accept_parser.add_argument("--candidate", required=True, help="Candidate URI or Wikidata QID.")
+    review_accept_parser.add_argument("--slug", required=True, help="Canonical entity slug to create under https://saingraff.org/entity/.")
+    review_accept_parser.add_argument("--type", required=True, help="Canonical sg: type, for example PersonArtist or Place.")
+    review_accept_parser.add_argument("--label", default=None, help="Override the label copied from staging.")
+    review_accept_parser.add_argument("--note", default=None, help="Short curation note to record with the decision.")
+    review_accept_parser.set_defaults(func=run_review_candidates_accept)
+
+    review_reject_parser = review_candidates_subparsers.add_parser("reject", help="Reject a staged candidate.")
+    review_reject_parser.add_argument("--candidate", required=True, help="Candidate URI or Wikidata QID.")
+    review_reject_parser.add_argument("--note", default=None, help="Short reason for rejecting the candidate.")
+    review_reject_parser.set_defaults(func=run_review_candidates_reject)
+
+    review_defer_parser = review_candidates_subparsers.add_parser("defer", help="Defer a staged candidate for later review.")
+    review_defer_parser.add_argument("--candidate", required=True, help="Candidate URI or Wikidata QID.")
+    review_defer_parser.add_argument("--note", default=None, help="Short reason for deferring the candidate.")
+    review_defer_parser.set_defaults(func=run_review_candidates_defer)
+
     site_parser = subparsers.add_parser("site", help="Run static site generation commands.")
     site_subparsers = site_parser.add_subparsers(dest="site_command", required=True)
 
@@ -107,6 +149,36 @@ def run_wikidata_crawl(args: argparse.Namespace) -> int:
 def run_graph_build_command(args: argparse.Namespace) -> int:
     options = GraphBuildOptions(all_staging=args.all_staging)
     return run_graph_build(options)
+
+
+def run_review_candidates_list(args: argparse.Namespace) -> int:
+    return list_candidates(include_deferred=args.include_deferred, include_decided=args.include_decided)
+
+
+def run_review_candidates_interactive(args: argparse.Namespace) -> int:
+    return review_candidates_interactive()
+
+
+def run_review_candidates_show(args: argparse.Namespace) -> int:
+    return show_candidate(args.candidate)
+
+
+def run_review_candidates_accept(args: argparse.Namespace) -> int:
+    return accept_candidate(
+        identifier=args.candidate,
+        slug=args.slug,
+        type_name=args.type,
+        label_override=args.label,
+        note=args.note,
+    )
+
+
+def run_review_candidates_reject(args: argparse.Namespace) -> int:
+    return reject_candidate(identifier=args.candidate, note=args.note)
+
+
+def run_review_candidates_defer(args: argparse.Namespace) -> int:
+    return defer_candidate(identifier=args.candidate, note=args.note)
 
 
 def run_site_build_command(args: argparse.Namespace) -> int:

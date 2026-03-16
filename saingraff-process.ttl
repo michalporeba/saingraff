@@ -24,6 +24,11 @@ sgp:DiscoveryActivity a owl:Class ;
     rdfs:label "Discovery activity" ;
     rdfs:comment "An ingestion or search activity that discovers source records, candidate entities, or curation inputs." .
 
+sgp:CurationDecision a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Curation decision" ;
+    rdfs:comment "A persisted human review decision about whether and how a discovered candidate should affect the canonical graph." .
+
 sgp:searchTerm a owl:DatatypeProperty ;
     rdfs:label "search term" ;
     rdfs:domain sgp:DiscoveryActivity ;
@@ -118,3 +123,39 @@ sgp:sourceProperty a owl:DatatypeProperty ;
     rdfs:domain sgp:CandidateEntity ;
     rdfs:range xsd:string ;
     rdfs:comment "A source-specific property identifier that led to discovery of the candidate." .
+
+sgp:decisionStatus a owl:DatatypeProperty ;
+    rdfs:label "decision status" ;
+    rdfs:domain sgp:CurationDecision ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The review decision status for a candidate, such as accepted, rejected, or deferred." .
+
+sgp:reviewedCandidate a owl:ObjectProperty ;
+    rdfs:label "reviewed candidate" ;
+    rdfs:domain sgp:CurationDecision ;
+    rdfs:range sgp:CandidateEntity ;
+    rdfs:comment "Links a curation decision to the candidate entity it evaluates." .
+
+sgp:canonicalEntity a owl:ObjectProperty ;
+    rdfs:label "canonical entity" ;
+    rdfs:domain sgp:CurationDecision ;
+    rdfs:range prov:Entity ;
+    rdfs:comment "Links an accepted curation decision to the canonical SainGraff entity it creates or affirms." .
+
+sgp:canonicalType a owl:ObjectProperty ;
+    rdfs:label "canonical type" ;
+    rdfs:domain sgp:CurationDecision ;
+    rdfs:range owl:Class ;
+    rdfs:comment "The intended canonical SainGraff class for an accepted candidate." .
+
+sgp:decidedAt a owl:DatatypeProperty ;
+    rdfs:label "decided at" ;
+    rdfs:domain sgp:CurationDecision ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "The timestamp at which a curation decision was recorded." .
+
+sgp:decisionNote a owl:DatatypeProperty ;
+    rdfs:label "decision note" ;
+    rdfs:domain sgp:CurationDecision ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A short human-authored note explaining a curation decision." .
