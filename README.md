@@ -101,7 +101,7 @@ Example:
 uv run python -m saingraff.cli ingest wikidata raw --max-runtime-seconds 60 --max-seeds 5
 ```
 
-The crawl command uses pass 0 for seed entities and later passes for newly discovered Wikidata QIDs. It writes per-pass raw manifests under `data/raw/wikidata/crawls/` so later runs can pick up newly discovered but still unprocessed frontier nodes.
+The crawl command uses pass 0 for seed entities and later passes for newly discovered Wikidata QIDs. It writes per-pass raw manifests and `candidate-state.json` files under `data/raw/wikidata/crawls/`, and only promotes candidates into the next frontier when they carry music or Wales relevance signals.
 
 ## Principles
 

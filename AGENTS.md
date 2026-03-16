@@ -53,6 +53,7 @@ Use project documents in this order:
 - Put curated starting-point facts in `data/seed/seed.ttl`.
 - Treat `data/raw/<source>/` as append-only local source capture storage.
 - Store direct fetched/search output in `data/raw/<source>/`, such as query results or fetched page content.
+- Store raw-derived crawl state such as frontier and candidate classification alongside source run artifacts, for example per-pass `candidate-state.json`.
 - Keep `data/raw/` out of git; it is for local replay and offline processing, not for versioned curated data.
 - Partition raw artifacts by source run, using a timestamp or stable run ID.
 - Use `data/staging/<source>/` for normalized source-specific RDF that is ready for reconciliation.
@@ -71,4 +72,5 @@ Use project documents in this order:
 - Validate ontology and seed changes with `uv run python -m saingraff.cli validate`.
 - Use `uv run python -m saingraff.cli ingest wikidata raw` for raw-only Wikidata acquisition.
 - Use `uv run python -m saingraff.cli ingest wikidata crawl` for iterative raw crawling from seeds and previously discovered frontier nodes.
+- In the Wikidata crawl, only promote discovered candidates into frontier when they show music or Wales relevance; do not treat every linked QID as eligible.
 - Use `uv run python -m saingraff.cli stage wikidata` to normalize raw Wikidata runs into staging RDF.

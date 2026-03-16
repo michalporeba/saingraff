@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 import json
 from pathlib import Path
@@ -20,6 +20,60 @@ RAW_WIKIDATA_DIR = RAW_DIR / "wikidata"
 RAW_WIKIDATA_CRAWLS_DIR = RAW_WIKIDATA_DIR / "crawls"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = "SainGraff/0.1 (+https://saingraff.org; local ingestion tooling)"
+WIKIDATA_ITEM_PREFIX = "http://www.wikidata.org/entity/"
+
+MUSIC_DESCRIPTION_TERMS = {
+    "musician",
+    "composer",
+    "singer",
+    "songwriter",
+    "band",
+    "musical group",
+    "record label",
+    "album",
+    "song",
+    "festival",
+    "venue",
+    "instrument",
+    "genre",
+    "music festival",
+}
+WALES_DESCRIPTION_TERMS = {
+    "welsh",
+    "wales",
+    "cardiff",
+    "caerdydd",
+    "dolgellau",
+    "cymru",
+}
+BLOCKED_QIDS = {
+    "Q5",
+    "Q1860",
+    "Q6581097",
+    "Q6581072",
+}
+MUSIC_EXPANSION_PROPERTIES = {
+    "P86",
+    "P106",
+    "P1303",
+    "P136",
+    "P175",
+    "P264",
+    "P412",
+    "P463",
+}
+WALES_EXPANSION_PROPERTIES = {
+    "P17",
+    "P19",
+    "P20",
+    "P27",
+    "P131",
+    "P159",
+    "P276",
+    "P495",
+    "P740",
+}
+EXPANSION_PROPERTIES = MUSIC_EXPANSION_PROPERTIES | WALES_EXPANSION_PROPERTIES
 
 
 @dataclass(frozen=True)
@@ -64,6 +118,44 @@ class CrawlNode:
     label: str | None
     language: str | None
     source: str
+
+
+@dataclass
+class CandidateRecord:
+    qid: str
+    label: str | None
+    description: str | None
+    discovery_mode: str
+    discovered_from: list[str] = field(default_factory=list)
+    source_properties: list[str] = field(default_factory=list)
+    query_terms: list[str] = field(default_factory=list)
+    query_languages: list[str] = field(default_factory=list)
+    search_ranks: list[int] = field(default_factory=list)
+    music_relevance: str = "unknown"
+    wales_relevance: str = "unknown"
+    combined_relevance: str = "unknown"
+    frontier_eligible: bool = False
+    eligibility_reason: str = "insufficient-evidence"
+    frontier_key: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "qid": self.qid,
+            "label": self.label,
+            "description": self.description,
+            "discoveryMode": self.discovery_mode,
+            "discoveredFrom": self.discovered_from,
+            "sourceProperty": self.source_properties,
+            "queryTerm": self.query_terms,
+            "queryLanguage": self.query_languages,
+            "searchRank": self.search_ranks,
+            "musicRelevance": self.music_relevance,
+            "walesRelevance": self.wales_relevance,
+            "combinedRelevance": self.combined_relevance,
+            "frontierEligible": self.frontier_eligible,
+            "eligibilityReason": self.eligibility_reason,
+            "frontierKey": self.frontier_key,
+        }
 
 
 def load_seed_entities(seed_path: Path) -> list[SeedEntity]:
@@ -142,6 +234,153 @@ def sleep_between_requests(options: IngestOptions) -> None:
     if high <= 0:
         return
     time.sleep(random.uniform(low, high))
+
+
+def _normalize_text(value: str | None) -> str:
+    return (value or "").strip().lower()
+
+
+def _any_term_present(value: str | None, terms: set[str]) -> bool:
+    haystack = _normalize_text(value)
+    return any(term in haystack for term in terms)
+
+
+def _claim_target_qid(mainsnak: dict[str, Any]) -> str | None:
+    if mainsnak.get("datatype") != "wikibase-item":
+        return None
+    datavalue = mainsnak.get("datavalue", {})
+    if not isinstance(datavalue, dict):
+        return None
+    value = datavalue.get("value", {})
+    if not isinstance(value, dict):
+        return None
+    wikidata_id = value.get("id")
+    if isinstance(wikidata_id, str) and wikidata_id.startswith("Q"):
+        return wikidata_id
+    return None
+
+
+def _iter_claim_targets(entity_payload: dict[str, Any]) -> list[tuple[str, str]]:
+    claims = entity_payload.get("claims", {})
+    if not isinstance(claims, dict):
+        return []
+    targets: list[tuple[str, str]] = []
+    for property_id, statements in claims.items():
+        if not isinstance(statements, list):
+            continue
+        for statement in statements:
+            if not isinstance(statement, dict):
+                continue
+            mainsnak = statement.get("mainsnak", {})
+            if not isinstance(mainsnak, dict):
+                continue
+            target_qid = _claim_target_qid(mainsnak)
+            if target_qid is not None:
+                targets.append((property_id, target_qid))
+    return targets
+
+
+def _classify_combined_relevance(music_relevance: str, wales_relevance: str) -> str:
+    if music_relevance == "yes" and wales_relevance == "yes":
+        return "both"
+    if music_relevance == "yes" and wales_relevance != "yes":
+        return "music-only"
+    if wales_relevance == "yes" and music_relevance != "yes":
+        return "wales-only"
+    if music_relevance == "no" and wales_relevance == "no":
+        return "neither"
+    return "unknown"
+
+
+def _classify_search_hit_candidate(
+    qid: str,
+    label: str | None,
+    description: str | None,
+    *,
+    seed_search: bool,
+) -> tuple[str, str, str, bool, str]:
+    if qid in BLOCKED_QIDS:
+        return "no", "no", "neither", False, "blocked-qid"
+    music_relevance = "yes" if _any_term_present(description, MUSIC_DESCRIPTION_TERMS) else "unknown"
+    wales_relevance = "yes" if _any_term_present(description, WALES_DESCRIPTION_TERMS) else "unknown"
+    combined = _classify_combined_relevance(music_relevance, wales_relevance)
+    if seed_search:
+        return music_relevance, wales_relevance, combined, True, "seed-search-qid"
+    eligible = music_relevance == "yes" or wales_relevance == "yes"
+    reason = "music-or-wales-signal" if eligible else "insufficient-evidence"
+    return music_relevance, wales_relevance, combined, eligible, reason
+
+
+def _classify_claim_link_candidate(property_id: str, qid: str) -> tuple[str, str, str, bool, str]:
+    if qid in BLOCKED_QIDS:
+        return "no", "no", "neither", False, "blocked-qid"
+    music_relevance = "yes" if property_id in MUSIC_EXPANSION_PROPERTIES else "unknown"
+    wales_relevance = "yes" if property_id in WALES_EXPANSION_PROPERTIES or qid == "Q25" else "unknown"
+    combined = _classify_combined_relevance(music_relevance, wales_relevance)
+    eligible = music_relevance == "yes" or wales_relevance == "yes"
+    reason = f"allowlisted-property:{property_id}" if eligible else "non-allowlisted-property"
+    return music_relevance, wales_relevance, combined, eligible, reason
+
+
+def _classify_entity_payload(entity_payload: dict[str, Any], qid: str) -> tuple[str, str, str, bool, str]:
+    if qid in BLOCKED_QIDS:
+        return "no", "no", "neither", False, "blocked-qid"
+    description_values: list[str] = []
+    descriptions = entity_payload.get("descriptions", {})
+    if isinstance(descriptions, dict):
+        for item in descriptions.values():
+            if isinstance(item, dict):
+                value = item.get("value")
+                if isinstance(value, str):
+                    description_values.append(value)
+    description_blob = " ".join(description_values)
+    claim_targets = _iter_claim_targets(entity_payload)
+    music_relevance = "yes" if _any_term_present(description_blob, MUSIC_DESCRIPTION_TERMS) or any(
+        property_id in MUSIC_EXPANSION_PROPERTIES for property_id, _ in claim_targets
+    ) else "unknown"
+    wales_relevance = "yes" if _any_term_present(description_blob, WALES_DESCRIPTION_TERMS) or any(
+        target_qid == "Q25" or property_id in WALES_EXPANSION_PROPERTIES for property_id, target_qid in claim_targets
+    ) else "unknown"
+    combined = _classify_combined_relevance(music_relevance, wales_relevance)
+    eligible = music_relevance == "yes" or wales_relevance == "yes"
+    reason = "entity-classified" if eligible else "insufficient-evidence"
+    return music_relevance, wales_relevance, combined, eligible, reason
+
+
+def _candidate_label_from_entity(entity_payload: dict[str, Any]) -> str | None:
+    labels = entity_payload.get("labels", {})
+    if not isinstance(labels, dict):
+        return None
+    for preferred_language in ("en", "cy"):
+        label_data = labels.get(preferred_language)
+        if isinstance(label_data, dict):
+            value = label_data.get("value")
+            if isinstance(value, str):
+                return value
+    for label_data in labels.values():
+        if isinstance(label_data, dict):
+            value = label_data.get("value")
+            if isinstance(value, str):
+                return value
+    return None
+
+
+def _candidate_description_from_entity(entity_payload: dict[str, Any]) -> str | None:
+    descriptions = entity_payload.get("descriptions", {})
+    if not isinstance(descriptions, dict):
+        return None
+    for preferred_language in ("en", "cy"):
+        description_data = descriptions.get(preferred_language)
+        if isinstance(description_data, dict):
+            value = description_data.get("value")
+            if isinstance(value, str):
+                return value
+    for description_data in descriptions.values():
+        if isinstance(description_data, dict):
+            value = description_data.get("value")
+            if isinstance(value, str):
+                return value
+    return None
 
 
 def extract_retry_after(exc: HTTPError) -> float | None:
@@ -374,97 +613,225 @@ def load_prior_discovered_frontier() -> list[CrawlNode]:
     if not RAW_WIKIDATA_CRAWLS_DIR.exists():
         return []
     nodes: list[CrawlNode] = []
-    for crawl_path in sorted(RAW_WIKIDATA_CRAWLS_DIR.glob("*/crawl.json")):
+    for candidate_state_path in sorted(RAW_WIKIDATA_CRAWLS_DIR.glob("*/pass-*/candidate-state.json")):
         try:
-            crawl_manifest = json.loads(crawl_path.read_text(encoding="utf-8"))
+            candidate_state = json.loads(candidate_state_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        for crawl_pass in crawl_manifest.get("passes", []):
-            discovered_frontier = crawl_pass.get("discovered_frontier", [])
-            if not isinstance(discovered_frontier, list):
+        candidates = candidate_state.get("candidates", [])
+        if not isinstance(candidates, list):
+            continue
+        for candidate in candidates:
+            if not isinstance(candidate, dict) or candidate.get("frontierEligible") is not True:
                 continue
-            for payload in discovered_frontier:
-                if not isinstance(payload, dict):
-                    continue
-                node = deserialize_crawl_node(payload)
-                if node is not None:
-                    nodes.append(node)
-    return merge_frontier_nodes(nodes)
-
-
-def derive_frontier_from_payload(
-    payload: dict[str, Any],
-    *,
-    source: str,
-    exclude_keys: set[str] | None = None,
-) -> list[CrawlNode]:
-    exclude = exclude_keys or set()
-    discovered: list[CrawlNode] = []
-    seen: set[str] = set()
-    if "search" in payload:
-        for result in payload.get("search", []):
-            if not isinstance(result, dict):
+            frontier_key = candidate.get("frontierKey")
+            qid = candidate.get("qid")
+            if not isinstance(frontier_key, str) or not isinstance(qid, str):
                 continue
-            wikidata_id = result.get("id")
-            if not isinstance(wikidata_id, str) or not wikidata_id.startswith("Q"):
-                continue
-            key = f"wikidata:{wikidata_id}"
-            if key in exclude or key in seen:
-                continue
-            seen.add(key)
-            label = result.get("label")
-            discovered.append(
+            label = candidate.get("label")
+            nodes.append(
                 CrawlNode(
-                    key=key,
-                    wikidata_id=wikidata_id,
+                    key=frontier_key,
+                    wikidata_id=qid,
                     seed_uri=None,
                     label=label if isinstance(label, str) else None,
                     language=None,
-                    source=source,
+                    source="candidate-state",
                 )
             )
-    if "entities" in payload:
-        entities = payload.get("entities", {})
-        if isinstance(entities, dict):
-            for entity in entities.values():
-                if not isinstance(entity, dict):
-                    continue
-                claims = entity.get("claims", {})
-                if not isinstance(claims, dict):
-                    continue
-                for statements in claims.values():
-                    if not isinstance(statements, list):
-                        continue
-                    for statement in statements:
-                        if not isinstance(statement, dict):
-                            continue
-                        mainsnak = statement.get("mainsnak", {})
-                        if not isinstance(mainsnak, dict) or mainsnak.get("datatype") != "wikibase-item":
-                            continue
-                        datavalue = mainsnak.get("datavalue", {})
-                        if not isinstance(datavalue, dict):
-                            continue
-                        value = datavalue.get("value", {})
-                        if not isinstance(value, dict):
-                            continue
-                        wikidata_id = value.get("id")
-                        if not isinstance(wikidata_id, str) or not wikidata_id.startswith("Q"):
-                            continue
-                        key = f"wikidata:{wikidata_id}"
-                        if key in exclude or key in seen:
-                            continue
-                        seen.add(key)
-                        discovered.append(
-                            CrawlNode(
-                                key=key,
-                                wikidata_id=wikidata_id,
-                                seed_uri=None,
-                                label=None,
-                                language=None,
-                                source=source,
-                            )
-                        )
-    return discovered
+    return merge_frontier_nodes(nodes)
+
+
+def merge_candidate_records(records: list[CandidateRecord]) -> list[CandidateRecord]:
+    merged: dict[str, CandidateRecord] = {}
+    for record in records:
+        if record.qid not in merged:
+            merged[record.qid] = record
+            continue
+        current = merged[record.qid]
+        current.label = current.label or record.label
+        current.description = current.description or record.description
+        current.discovery_mode = current.discovery_mode or record.discovery_mode
+        current.discovered_from = sorted(set(current.discovered_from + record.discovered_from))
+        current.source_properties = sorted(set(current.source_properties + record.source_properties))
+        current.query_terms = sorted(set(current.query_terms + record.query_terms))
+        current.query_languages = sorted(set(current.query_languages + record.query_languages))
+        current.search_ranks = sorted(set(current.search_ranks + record.search_ranks))
+        if current.music_relevance != "yes":
+            current.music_relevance = record.music_relevance if record.music_relevance == "yes" else current.music_relevance
+        if current.wales_relevance != "yes":
+            current.wales_relevance = record.wales_relevance if record.wales_relevance == "yes" else current.wales_relevance
+        current.combined_relevance = _classify_combined_relevance(current.music_relevance, current.wales_relevance)
+        if record.frontier_eligible:
+            current.frontier_eligible = True
+            current.eligibility_reason = record.eligibility_reason
+            current.frontier_key = current.frontier_key or record.frontier_key
+    return [merged[qid] for qid in sorted(merged)]
+
+
+def candidate_records_to_frontier(records: list[CandidateRecord], processed_statuses: dict[str, str], reprocess: bool) -> list[CrawlNode]:
+    nodes: list[CrawlNode] = []
+    for record in merge_candidate_records(records):
+        if not record.frontier_eligible or not record.frontier_key:
+            continue
+        if not reprocess and processed_statuses.get(record.frontier_key) == "processed":
+            continue
+        nodes.append(
+            CrawlNode(
+                key=record.frontier_key,
+                wikidata_id=record.qid,
+                seed_uri=None,
+                label=record.label,
+                language=None,
+                source="candidate-state",
+            )
+        )
+    return merge_frontier_nodes(nodes)
+
+
+def relevance_summary(records: list[CandidateRecord]) -> dict[str, int]:
+    summary = {
+        "both": 0,
+        "music-only": 0,
+        "wales-only": 0,
+        "neither": 0,
+        "unknown": 0,
+        "frontier_eligible": 0,
+        "frontier_rejected": 0,
+    }
+    for record in merge_candidate_records(records):
+        summary[record.combined_relevance] = summary.get(record.combined_relevance, 0) + 1
+        if record.frontier_eligible:
+            summary["frontier_eligible"] += 1
+        else:
+            summary["frontier_rejected"] += 1
+    return summary
+
+
+def write_candidate_state(path: Path, *, run_id: str, pass_index: int, candidates: list[CandidateRecord]) -> dict[str, Any]:
+    merged = merge_candidate_records(candidates)
+    payload = {
+        "run_id": run_id,
+        "crawl_depth": pass_index,
+        "created_at": datetime.now(UTC).isoformat(),
+        "candidates": [candidate.to_dict() for candidate in merged],
+        "summary": relevance_summary(merged),
+    }
+    write_json(path, payload)
+    return payload
+
+
+def discover_search_hit_candidates(
+    payload: dict[str, Any],
+    *,
+    discovered_from: str,
+    query_term: str,
+    query_language: str | None,
+    seed_search: bool,
+    exclude_keys: set[str] | None = None,
+) -> list[CandidateRecord]:
+    exclude = exclude_keys or set()
+    candidates: list[CandidateRecord] = []
+    for index, result in enumerate(payload.get("search", []), start=1):
+        if not isinstance(result, dict):
+            continue
+        qid = result.get("id")
+        if not isinstance(qid, str) or not qid.startswith("Q"):
+            continue
+        frontier_key = f"wikidata:{qid}"
+        if frontier_key in exclude:
+            continue
+        label = result.get("label")
+        description = result.get("description")
+        music_relevance, wales_relevance, combined_relevance, frontier_eligible, eligibility_reason = _classify_search_hit_candidate(
+            qid,
+            label if isinstance(label, str) else None,
+            description if isinstance(description, str) else None,
+            seed_search=seed_search,
+        )
+        candidates.append(
+            CandidateRecord(
+                qid=qid,
+                label=label if isinstance(label, str) else None,
+                description=description if isinstance(description, str) else None,
+                discovery_mode="search-hit",
+                discovered_from=[discovered_from],
+                query_terms=[query_term],
+                query_languages=[query_language] if query_language else [],
+                search_ranks=[index],
+                music_relevance=music_relevance,
+                wales_relevance=wales_relevance,
+                combined_relevance=combined_relevance,
+                frontier_eligible=frontier_eligible,
+                eligibility_reason=eligibility_reason,
+                frontier_key=frontier_key if frontier_eligible else None,
+            )
+        )
+    return candidates
+
+
+def discover_claim_link_candidates(
+    payload: dict[str, Any],
+    *,
+    discovered_from: str,
+    exclude_keys: set[str] | None = None,
+) -> list[CandidateRecord]:
+    exclude = exclude_keys or set()
+    candidates: list[CandidateRecord] = []
+    entities = payload.get("entities", {})
+    if not isinstance(entities, dict):
+        return candidates
+    for entity in entities.values():
+        if not isinstance(entity, dict):
+            continue
+        for property_id, qid in _iter_claim_targets(entity):
+            frontier_key = f"wikidata:{qid}"
+            if frontier_key in exclude or property_id not in EXPANSION_PROPERTIES:
+                continue
+            music_relevance, wales_relevance, combined_relevance, frontier_eligible, eligibility_reason = _classify_claim_link_candidate(
+                property_id,
+                qid,
+            )
+            candidates.append(
+                CandidateRecord(
+                    qid=qid,
+                    label=None,
+                    description=None,
+                    discovery_mode="claim-link",
+                    discovered_from=[discovered_from],
+                    source_properties=[property_id],
+                    music_relevance=music_relevance,
+                    wales_relevance=wales_relevance,
+                    combined_relevance=combined_relevance,
+                    frontier_eligible=frontier_eligible,
+                    eligibility_reason=eligibility_reason,
+                    frontier_key=frontier_key if frontier_eligible else None,
+                )
+            )
+    return candidates
+
+
+def classify_entity_frontier_node(node: CrawlNode, payload: dict[str, Any]) -> CandidateRecord | None:
+    entities = payload.get("entities", {})
+    if not isinstance(entities, dict) or not node.wikidata_id:
+        return None
+    entity = entities.get(node.wikidata_id)
+    if not isinstance(entity, dict):
+        return None
+    music_relevance, wales_relevance, combined_relevance, frontier_eligible, eligibility_reason = _classify_entity_payload(entity, node.wikidata_id)
+    return CandidateRecord(
+        qid=node.wikidata_id,
+        label=_candidate_label_from_entity(entity) or node.label,
+        description=_candidate_description_from_entity(entity),
+        discovery_mode="entity-self",
+        discovered_from=[node.key],
+        music_relevance=music_relevance,
+        wales_relevance=wales_relevance,
+        combined_relevance=combined_relevance,
+        frontier_eligible=frontier_eligible,
+        eligibility_reason=eligibility_reason,
+        frontier_key=node.key if frontier_eligible else None,
+    )
 
 
 def build_seed_pass_manifest(run_id: str, options: CrawlOptions, crawl_id: str, pass_index: int) -> dict[str, Any]:
@@ -661,7 +1028,7 @@ def run_crawl(options: CrawlOptions) -> int:
             run_dir = crawl_dir / "pass-00"
             responses_dir = run_dir / "responses"
             manifest = build_seed_pass_manifest(run_id, options, crawl_id, pass_index)
-            discovered_frontier: list[CrawlNode] = []
+            candidate_records: list[CandidateRecord] = []
             processed_count = 0
             frontier_input = [seed_to_frontier_node(seed) for seed in seeds]
             errors: list[str] = []
@@ -720,7 +1087,9 @@ def run_crawl(options: CrawlOptions) -> int:
                     payload_path = responses_dir / filename
                     if payload_path.exists():
                         payload = json.loads(payload_path.read_text(encoding="utf-8"))
-                        discovered_frontier.extend(derive_frontier_from_payload(payload, source="wikidata-entity", exclude_keys={frontier_key}))
+                        record = classify_entity_frontier_node(seed_to_frontier_node(seed), payload)
+                        if record is not None:
+                            candidate_records.append(record)
                     sleep_between_requests(options)
                     processed_statuses[frontier_key] = "processed"
                     continue
@@ -777,7 +1146,16 @@ def run_crawl(options: CrawlOptions) -> int:
                     payload_path = responses_dir / filename
                     if payload_path.exists():
                         payload = json.loads(payload_path.read_text(encoding="utf-8"))
-                        discovered_frontier.extend(derive_frontier_from_payload(payload, source="wikidata-search", exclude_keys={frontier_key}))
+                        candidate_records.extend(
+                            discover_search_hit_candidates(
+                                payload,
+                                discovered_from=frontier_key,
+                                query_term=label_value,
+                                query_language=language,
+                                seed_search=True,
+                                exclude_keys={frontier_key},
+                            )
+                        )
                     sleep_between_requests(options)
                 processed_statuses[frontier_key] = "processed"
 
@@ -790,7 +1168,8 @@ def run_crawl(options: CrawlOptions) -> int:
             }
             write_json(run_dir / "manifest.json", manifest)
             overall_errors.extend(errors)
-            discovered_frontier = merge_frontier_nodes(discovered_frontier)
+            candidate_state = write_candidate_state(run_dir / "candidate-state.json", run_id=run_id, pass_index=pass_index, candidates=candidate_records)
+            discovered_frontier = candidate_records_to_frontier(candidate_records, processed_statuses, options.reprocess)
             passes.append(
                 {
                     "pass_index": pass_index,
@@ -798,6 +1177,7 @@ def run_crawl(options: CrawlOptions) -> int:
                     "frontier_input": [serialize_crawl_node(node) for node in frontier_input],
                     "discovered_frontier": [serialize_crawl_node(node) for node in discovered_frontier],
                     "summary": manifest["summary"],
+                    "candidate_summary": candidate_state["summary"],
                 }
             )
             next_frontier = merge_frontier_nodes(next_frontier + discovered_frontier)
@@ -811,7 +1191,7 @@ def run_crawl(options: CrawlOptions) -> int:
         run_dir = crawl_dir / f"pass-{pass_index:02d}"
         responses_dir = run_dir / "responses"
         manifest = build_frontier_pass_manifest(run_id, options, crawl_id, pass_index)
-        discovered_frontier = []
+        candidate_records = []
         processed_count = 0
         errors = []
 
@@ -864,7 +1244,16 @@ def run_crawl(options: CrawlOptions) -> int:
             payload_path = responses_dir / filename
             if payload_path.exists():
                 payload = json.loads(payload_path.read_text(encoding="utf-8"))
-                discovered_frontier.extend(derive_frontier_from_payload(payload, source="wikidata-entity", exclude_keys={node.key}))
+                self_record = classify_entity_frontier_node(node, payload)
+                if self_record is not None:
+                    candidate_records.append(self_record)
+                candidate_records.extend(
+                    discover_claim_link_candidates(
+                        payload,
+                        discovered_from=node.key,
+                        exclude_keys={node.key},
+                    )
+                )
             sleep_between_requests(options)
             processed_statuses[node.key] = "processed"
 
@@ -877,7 +1266,8 @@ def run_crawl(options: CrawlOptions) -> int:
         }
         write_json(run_dir / "manifest.json", manifest)
         overall_errors.extend(errors)
-        discovered_frontier = [node for node in merge_frontier_nodes(discovered_frontier) if options.reprocess or processed_statuses.get(node.key) != "processed"]
+        candidate_state = write_candidate_state(run_dir / "candidate-state.json", run_id=run_id, pass_index=pass_index, candidates=candidate_records)
+        discovered_frontier = candidate_records_to_frontier(candidate_records, processed_statuses, options.reprocess)
         passes.append(
             {
                 "pass_index": pass_index,
@@ -885,6 +1275,7 @@ def run_crawl(options: CrawlOptions) -> int:
                 "frontier_input": [serialize_crawl_node(node) for node in frontier_input],
                 "discovered_frontier": [serialize_crawl_node(node) for node in discovered_frontier],
                 "summary": manifest["summary"],
+                "candidate_summary": candidate_state["summary"],
             }
         )
         next_frontier = discovered_frontier
@@ -910,6 +1301,13 @@ def run_crawl(options: CrawlOptions) -> int:
         "summary": {
             "passes_written": len(passes),
             "errors": len(overall_errors),
+            "both": sum(crawl_pass.get("candidate_summary", {}).get("both", 0) for crawl_pass in passes),
+            "music-only": sum(crawl_pass.get("candidate_summary", {}).get("music-only", 0) for crawl_pass in passes),
+            "wales-only": sum(crawl_pass.get("candidate_summary", {}).get("wales-only", 0) for crawl_pass in passes),
+            "neither": sum(crawl_pass.get("candidate_summary", {}).get("neither", 0) for crawl_pass in passes),
+            "unknown": sum(crawl_pass.get("candidate_summary", {}).get("unknown", 0) for crawl_pass in passes),
+            "frontier_eligible": sum(crawl_pass.get("candidate_summary", {}).get("frontier_eligible", 0) for crawl_pass in passes),
+            "frontier_rejected": sum(crawl_pass.get("candidate_summary", {}).get("frontier_rejected", 0) for crawl_pass in passes),
         },
     }
     write_json(crawl_dir / "crawl.json", crawl_manifest)
